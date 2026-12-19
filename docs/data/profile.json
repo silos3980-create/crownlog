@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-19T07:46:57Z",
+  "fetchedAt": "2026-12-19T13:38:17Z",
   "player": {
     "tag": "#2098L9UP0C",
     "name": "lost in prime?",
@@ -151,7 +151,7 @@
         "level": 13,
         "maxLevel": 16,
         "rarity": "common",
-        "count": 20780,
+        "count": 20772,
         "elixirCost": 2,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/FSDFotjaXidI4ku_WFpVCTWS1hKGnFh1sxX0lxM43_E.png"
@@ -411,7 +411,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 6478,
+        "count": 6518,
         "elixirCost": 2,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/7dxh2-yCBy1x44GrBaL29vjqnEEeJXHEAlsi5g6D1eY.png",
@@ -1178,13 +1178,13 @@
       {
         "name": "Electro Dragon",
         "id": 26000063,
-        "level": 9,
+        "level": 10,
         "starLevel": 1,
         "evolutionLevel": 1,
         "maxLevel": 11,
         "maxEvolutionLevel": 1,
         "rarity": "epic",
-        "count": 202,
+        "count": 72,
         "elixirCost": 5,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/tN9h6lnMNPCNsx0LMFmvpHgznbDZ1fBRkx-C7UfNmfY.png",
@@ -1480,7 +1480,7 @@
         "maxLevel": 8,
         "maxEvolutionLevel": 1,
         "rarity": "legendary",
-        "count": 23,
+        "count": 29,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/E6RWrnCuk13xMX5OE1EQtLEKTZQV6B78d00y8PlXt6Q.png",
