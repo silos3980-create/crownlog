@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T14:42:49Z",
+  "updatedAt": "2026-12-21T16:58:10Z",
   "player": {
     "tag": "#2098L9UP0C",
     "name": "lost in prime?",
     "clan": "Актив СНГ |||",
-    "startingTrophies": 14000
+    "startingTrophies": null
   },
-  "archivedBattles": 142,
+  "archivedBattles": 143,
   "excludedBattles": 19,
   "summary": {
-    "games": 123,
-    "wins": 58,
+    "games": 124,
+    "wins": 59,
     "losses": 65,
     "draws": 0,
-    "crowns": 97,
-    "winRate": 47.15,
-    "averageCrowns": 0.79
+    "crowns": 100,
+    "winRate": 47.58,
+    "averageCrowns": 0.81
   },
   "modes": {
     "Ladder": {
@@ -29,13 +29,13 @@
       "averageCrowns": 0
     },
     "Path of Legends": {
-      "games": 80,
-      "wins": 35,
+      "games": 81,
+      "wins": 36,
       "losses": 45,
       "draws": 0,
-      "crowns": 58,
-      "winRate": 43.75,
-      "averageCrowns": 0.72
+      "crowns": 61,
+      "winRate": 44.44,
+      "averageCrowns": 0.75
     },
     "Challenges": {
       "games": 27,
@@ -150,14 +150,14 @@
         },
         "rarity": "common"
       },
-      "lastPlayed": "20261219T114645.017Z",
-      "games": 83,
-      "wins": 41,
+      "lastPlayed": "20261221T141000.019Z",
+      "games": 84,
+      "wins": 42,
       "losses": 42,
       "draws": 0,
-      "crowns": 66,
-      "winRate": 49.4,
-      "averageCrowns": 0.8,
+      "crowns": 69,
+      "winRate": 50.0,
+      "averageCrowns": 0.82,
       "modes": {
         "Ladder": {
           "games": 0,
@@ -169,13 +169,13 @@
           "averageCrowns": 0
         },
         "Path of Legends": {
-          "games": 68,
-          "wins": 33,
+          "games": 69,
+          "wins": 34,
           "losses": 35,
           "draws": 0,
-          "crowns": 54,
-          "winRate": 48.53,
-          "averageCrowns": 0.79
+          "crowns": 57,
+          "winRate": 49.28,
+          "averageCrowns": 0.83
         },
         "Challenges": {
           "games": 13,
@@ -2268,6 +2268,14 @@
     }
   ],
   "matches": [
+    {
+      "battleTime": "20261221T141000.019Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "wins",
+      "crowns": 3,
+      "opponentCrowns": 0
+    },
     {
       "battleTime": "20261220T103616.188Z",
       "deckId": "26000011-26000018-26000026-26000027-26000041-26000049-28000004-28000017",
