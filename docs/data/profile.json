@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-21T16:58:10Z",
+  "fetchedAt": "2026-12-22T04:03:50Z",
   "player": {
     "tag": "#2098L9UP0C",
     "name": "lost in prime?",
@@ -76,7 +76,7 @@
         "level": 12,
         "maxLevel": 14,
         "rarity": "rare",
-        "count": 1257,
+        "count": 1256,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/lZD9MILQv7O-P3XBr_xOLS5idwuz3_7Ws9G60U36yhc.png"
@@ -340,7 +340,7 @@
         "level": 11,
         "maxLevel": 14,
         "rarity": "rare",
-        "count": 2605,
+        "count": 2630,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/rirYRyHPc97emRjoH-c1O8uZCBzPVnToaGuNGusF3TQ.png"
@@ -411,7 +411,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 6844,
+        "count": 6868,
         "elixirCost": 2,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/7dxh2-yCBy1x44GrBaL29vjqnEEeJXHEAlsi5g6D1eY.png",
