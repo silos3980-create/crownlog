@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-24T08:24:22Z",
+  "fetchedAt": "2026-12-24T15:49:02Z",
   "player": {
     "tag": "#2098L9UP0C",
     "name": "lost in prime?",
@@ -151,7 +151,7 @@
         "level": 13,
         "maxLevel": 16,
         "rarity": "common",
-        "count": 20764,
+        "count": 20756,
         "elixirCost": 2,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/FSDFotjaXidI4ku_WFpVCTWS1hKGnFh1sxX0lxM43_E.png"
@@ -286,7 +286,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 8947,
+        "count": 9239,
         "elixirCost": 5,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/TvJsuu2S4yhyk1jVYUAQwdKOnW4U77KuWWOTPOWnwfI.png",
@@ -411,7 +411,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 6996,
+        "count": 7020,
         "elixirCost": 2,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/7dxh2-yCBy1x44GrBaL29vjqnEEeJXHEAlsi5g6D1eY.png",
@@ -438,7 +438,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 2099,
+        "count": 2237,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/lPOSw6H7YOHq2miSCrf7ZDL3ANjhJdPPDYOTujdNrVE.png",
@@ -554,7 +554,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 6889,
+        "count": 6923,
         "elixirCost": 7,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/jcNyYGUiXXNz3kuz8NBkHNKNREQKraXlb_Ts7rhCIdM.png",
@@ -596,7 +596,7 @@
         "maxLevel": 14,
         "maxEvolutionLevel": 1,
         "rarity": "rare",
-        "count": 391,
+        "count": 390,
         "elixirCost": 5,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/ASSQJG_MoVq9e81HZzo4bynMnyLNpNJMfSLb3hqydOw.png",
@@ -668,7 +668,7 @@
         "level": 8,
         "maxLevel": 11,
         "rarity": "epic",
-        "count": 103,
+        "count": 106,
         "elixirCost": 6,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/fpnESbYqe5GyZmaVVYe-SEu7tE0Kxh_HZyVigzvLjks.png"
@@ -971,7 +971,7 @@
         "level": 12,
         "maxLevel": 14,
         "rarity": "rare",
-        "count": 1337,
+        "count": 1365,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/QZfHRpLRmutZbCr5fpLnTpIp89vLI6NrAwzGZ8tHEc4.png"
@@ -1184,7 +1184,7 @@
         "maxLevel": 11,
         "maxEvolutionLevel": 1,
         "rarity": "epic",
-        "count": 72,
+        "count": 75,
         "elixirCost": 5,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/tN9h6lnMNPCNsx0LMFmvpHgznbDZ1fBRkx-C7UfNmfY.png",
@@ -1694,95 +1694,6 @@
     ],
     "currentDeck": [
       {
-        "name": "Skeleton Barrel",
-        "id": 26000056,
-        "level": 16,
-        "starLevel": 3,
-        "evolutionLevel": 1,
-        "maxLevel": 16,
-        "maxEvolutionLevel": 1,
-        "rarity": "common",
-        "count": 0,
-        "elixirCost": 3,
-        "iconUrls": {
-          "medium": "https://api-assets.clashroyale.com/cards/300/vCB4DWCcrGbTkarjcOiVz4aNDx6GWLm0yUepg9E1MGo.png",
-          "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/vCB4DWCcrGbTkarjcOiVz4aNDx6GWLm0yUepg9E1MGo.png"
-        }
-      },
-      {
-        "name": "Berserker",
-        "id": 26000102,
-        "level": 16,
-        "starLevel": 1,
-        "evolutionLevel": 2,
-        "maxLevel": 16,
-        "maxEvolutionLevel": 2,
-        "rarity": "common",
-        "count": 0,
-        "elixirCost": 2,
-        "iconUrls": {
-          "medium": "https://api-assets.clashroyale.com/cards/300/NA6W8S1JBYBlOPwD3dNvJLFvVDKq-UuBs_J3i3ewLFI.png",
-          "heroMedium": "https://api-assets.clashroyale.com/cardheroes/300/NA6W8S1JBYBlOPwD3dNvJLFvVDKq-UuBs_J3i3ewLFI.png"
-        }
-      },
-      {
-        "name": "Bats",
-        "id": 26000049,
-        "level": 16,
-        "starLevel": 2,
-        "evolutionLevel": 1,
-        "maxLevel": 16,
-        "maxEvolutionLevel": 1,
-        "rarity": "common",
-        "count": 0,
-        "elixirCost": 2,
-        "iconUrls": {
-          "medium": "https://api-assets.clashroyale.com/cards/300/EnIcvO21hxiNpoI-zO6MDjLmzwPbq8Z4JPo2OKoVUjU.png",
-          "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/EnIcvO21hxiNpoI-zO6MDjLmzwPbq8Z4JPo2OKoVUjU.png"
-        }
-      },
-      {
-        "name": "Inferno Tower",
-        "id": 27000003,
-        "level": 14,
-        "starLevel": 2,
-        "maxLevel": 14,
-        "rarity": "rare",
-        "count": 0,
-        "elixirCost": 5,
-        "iconUrls": {
-          "medium": "https://api-assets.clashroyale.com/cards/300/GSHY_wrooMMLET6bG_WJB8redtwx66c4i80ipi4gYOM.png"
-        }
-      },
-      {
-        "name": "Goblin Gang",
-        "id": 26000041,
-        "level": 16,
-        "starLevel": 3,
-        "maxLevel": 16,
-        "rarity": "common",
-        "count": 0,
-        "elixirCost": 3,
-        "iconUrls": {
-          "medium": "https://api-assets.clashroyale.com/cards/300/NHflxzVAQT4oAz7eDfdueqpictb5vrWezn1nuqFhE4w.png"
-        }
-      },
-      {
-        "name": "Wall Breakers",
-        "id": 26000058,
-        "level": 11,
-        "starLevel": 3,
-        "maxLevel": 11,
-        "maxEvolutionLevel": 1,
-        "rarity": "epic",
-        "count": 0,
-        "elixirCost": 2,
-        "iconUrls": {
-          "medium": "https://api-assets.clashroyale.com/cards/300/_xPphEfC8eEwFNrfU3cMQG9-f5JaLQ31ARCA7l3XtW4.png",
-          "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/_xPphEfC8eEwFNrfU3cMQG9-f5JaLQ31ARCA7l3XtW4.png"
-        }
-      },
-      {
         "name": "Valkyrie",
         "id": 26000011,
         "level": 14,
@@ -1797,6 +1708,94 @@
           "medium": "https://api-assets.clashroyale.com/cards/300/0lIoYf3Y_plFTzo95zZL93JVxpfb3MMgFDDhgSDGU9A.png",
           "heroMedium": "https://api-assets.clashroyale.com/cardheroes/300/0lIoYf3Y_plFTzo95zZL93JVxpfb3MMgFDDhgSDGU9A.png",
           "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/0lIoYf3Y_plFTzo95zZL93JVxpfb3MMgFDDhgSDGU9A.png"
+        }
+      },
+      {
+        "name": "Wizard",
+        "id": 26000017,
+        "level": 14,
+        "starLevel": 2,
+        "evolutionLevel": 3,
+        "maxLevel": 14,
+        "maxEvolutionLevel": 3,
+        "rarity": "rare",
+        "count": 0,
+        "elixirCost": 5,
+        "iconUrls": {
+          "medium": "https://api-assets.clashroyale.com/cards/300/Mej7vnv4H_3p_8qPs_N6_GKahy6HDr7pU7i9eTHS84U.png",
+          "heroMedium": "https://api-assets.clashroyale.com/cardheroes/300/Mej7vnv4H_3p_8qPs_N6_GKahy6HDr7pU7i9eTHS84U.png",
+          "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/Mej7vnv4H_3p_8qPs_N6_GKahy6HDr7pU7i9eTHS84U.png"
+        }
+      },
+      {
+        "name": "Boss Bandit",
+        "id": 26000103,
+        "level": 4,
+        "maxLevel": 6,
+        "rarity": "champion",
+        "count": 13,
+        "elixirCost": 6,
+        "iconUrls": {
+          "medium": "https://api-assets.clashroyale.com/cards/300/nuceG9o7rAyvyc7D3sp2QSiRYtSOEgraq0NJkDf729s.png"
+        }
+      },
+      {
+        "name": "Inferno Dragon",
+        "id": 26000037,
+        "level": 5,
+        "evolutionLevel": 1,
+        "maxLevel": 8,
+        "maxEvolutionLevel": 1,
+        "rarity": "legendary",
+        "count": 4,
+        "elixirCost": 4,
+        "iconUrls": {
+          "medium": "https://api-assets.clashroyale.com/cards/300/y5HDbKtTbWG6En6TGWU0xoVIGs1-iQpIP4HC-VM7u8A.png",
+          "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/y5HDbKtTbWG6En6TGWU0xoVIGs1-iQpIP4HC-VM7u8A.png"
+        }
+      },
+      {
+        "name": "Skeleton Army",
+        "id": 26000012,
+        "level": 11,
+        "starLevel": 3,
+        "evolutionLevel": 1,
+        "maxLevel": 11,
+        "maxEvolutionLevel": 1,
+        "rarity": "epic",
+        "count": 0,
+        "elixirCost": 3,
+        "iconUrls": {
+          "medium": "https://api-assets.clashroyale.com/cards/300/fAOToOi1pRy7svN2xQS6mDkhQw2pj9m_17FauaNqyl4.png",
+          "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/fAOToOi1pRy7svN2xQS6mDkhQw2pj9m_17FauaNqyl4.png"
+        }
+      },
+      {
+        "name": "Witch",
+        "id": 26000007,
+        "level": 9,
+        "starLevel": 2,
+        "maxLevel": 11,
+        "maxEvolutionLevel": 1,
+        "rarity": "epic",
+        "count": 140,
+        "elixirCost": 5,
+        "iconUrls": {
+          "medium": "https://api-assets.clashroyale.com/cards/300/cfwk1vzehVyHC-uloEIH6NOI0hOdofCutR5PyhIgO6w.png",
+          "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/cfwk1vzehVyHC-uloEIH6NOI0hOdofCutR5PyhIgO6w.png"
+        }
+      },
+      {
+        "name": "Hog Rider",
+        "id": 26000021,
+        "level": 14,
+        "starLevel": 3,
+        "maxLevel": 14,
+        "rarity": "rare",
+        "count": 0,
+        "elixirCost": 4,
+        "iconUrls": {
+          "medium": "https://api-assets.clashroyale.com/cards/300/Ubu0oUl8tZkusnkZf8Xv9Vno5IO29Y-jbZ4fhoNJ5oc.png"
         }
       },
       {
