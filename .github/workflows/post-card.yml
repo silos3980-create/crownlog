@@ -1,0 +1,25 @@
+name: Post Crownlog Card
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: "JSON payload for Telegram post"
+        required: true
+        type: string
+
+jobs:
+  render-and-post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Render PNG and send to Telegram
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          POST_PAYLOAD: ${{ inputs.payload }}
+        run: python scripts/render_cover.py
