@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-26T13:40:28Z",
+  "fetchedAt": "2026-12-26T18:27:04Z",
   "player": {
     "tag": "#2098L9UP0C",
     "name": "lost in prime?",
@@ -241,7 +241,7 @@
         "maxLevel": 14,
         "maxEvolutionLevel": 2,
         "rarity": "rare",
-        "count": 856,
+        "count": 916,
         "elixirCost": 3,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/LjSfSbwQfkZuRJY4pVxKspZ-a0iM5KAhU8w-a_N5Z7Y.png",
@@ -271,7 +271,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 5468,
+        "count": 5502,
         "elixirCost": 3,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/nZK1y-beLxO5vnlyUhK6-2zH2NzXJwqykcosqQ1cmZ8.png",
@@ -411,7 +411,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 7124,
+        "count": 7706,
         "elixirCost": 2,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/7dxh2-yCBy1x44GrBaL29vjqnEEeJXHEAlsi5g6D1eY.png",
@@ -668,7 +668,7 @@
         "level": 8,
         "maxLevel": 11,
         "rarity": "epic",
-        "count": 106,
+        "count": 109,
         "elixirCost": 6,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/fpnESbYqe5GyZmaVVYe-SEu7tE0Kxh_HZyVigzvLjks.png"
@@ -1091,7 +1091,7 @@
         "level": 12,
         "maxLevel": 14,
         "rarity": "rare",
-        "count": 1582,
+        "count": 1581,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/KVVOgdn40xasFLYuQv8Go_U_LCV7wSG9q9eE1H7f3Qk.png"
@@ -1132,7 +1132,7 @@
         "maxLevel": 8,
         "maxEvolutionLevel": 2,
         "rarity": "legendary",
-        "count": 1,
+        "count": 3,
         "elixirCost": 3,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/W3dkw0HTw9n1jB-zbknY2w3wHuyuLxSRIAV5fUT1SEY.png",
