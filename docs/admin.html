@@ -56,6 +56,99 @@
     }
   </style>
 </head>
+  <div id="gemini-quota-timer" style="
+  margin: 12px;
+  padding: 14px 16px;
+  background: #1c1c1e;
+  border: 1px solid #2c2c2e;
+  border-radius: 14px;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+    <b style="font-size:15px;">⏳ Сброс лимитов Gemini</b>
+    <span id="quota-reset-at" style="color:#9a9a9e; font-size:12px;"></span>
+  </div>
+  <div id="quota-countdown" style="font-size:22px; font-weight:700; letter-spacing:0.5px; color:#4da3ff;">—</div>
+  <div style="color:#8e8e93; font-size:12px; margin-top:6px;">
+    Дневной лимит обновляется в полночь по Тихоокеанскому времени (PT).
+  </div>
+</div>
+
+<script>
+(function () {
+  // Часовой пояс для показа времени сброса (поменяй на свой, если надо)
+  const DISPLAY_TZ = "Asia/Irkutsk";
+
+  function getNextPacificMidnight() {
+    const now = new Date();
+    const fmt = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Los_Angeles",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit",
+      hour12: false
+    });
+    const parts = {};
+    for (const p of fmt.formatToParts(now)) parts[p.type] = p.value;
+    const h = Number(parts.hour) % 24;
+
+    const laAsUtc = Date.UTC(
+      Number(parts.year),
+      Number(parts.month) - 1,
+      Number(parts.day),
+      h,
+      Number(parts.minute),
+      Number(parts.second)
+    );
+    const offset = now.getTime() - laAsUtc;
+
+    const nextLaAsUtc = Date.UTC(
+      Number(parts.year),
+      Number(parts.month) - 1,
+      Number(parts.day) + 1,
+      0, 0, 0
+    );
+    return new Date(nextLaAsUtc + offset);
+  }
+
+  function pad(n) { return String(n).padStart(2, "0"); }
+
+  function tick() {
+    const next = getNextPacificMidnight();
+    const diff = Math.max(0, next.getTime() - Date.now());
+
+    const totalSec = Math.floor(diff / 1000);
+    const days = Math.floor(totalSec / 86400);
+    const hours = Math.floor((totalSec % 86400) / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+
+    const cdEl = document.getElementById("quota-countdown");
+    const atEl = document.getElementById("quota-reset-at");
+    if (!cdEl) return;
+
+    cdEl.textContent =
+      (days > 0 ? days + " д " : "") +
+      pad(hours) + ":" + pad(mins) + ":" + pad(secs);
+
+    if (atEl) {
+      const resetText = next.toLocaleString("ru-RU", {
+        timeZone: DISPLAY_TZ,
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      atEl.textContent = "Сброс: " + resetText + " (Иркутск)";
+    }
+  }
+
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
 <body>
   <div class="card">
     <h3 style="margin:0 0 8px">Пост в канал от лица бота</h3>
