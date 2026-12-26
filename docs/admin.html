@@ -40,7 +40,7 @@
       border-bottom: 1px solid #2d2d2d; padding: 10px 0; font-size: 13px;
     }
     .log:last-child { border-bottom: none; }
-    .log-head { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .log-head { display: flex; justify-content: space-between; margin-bottom: 4px; gap: 8px; }
     .badge {
       font-size: 11px; padding: 2px 6px; border-radius: 4px;
       text-transform: uppercase; font-weight: 700;
@@ -82,23 +82,43 @@
 
   <script>
     const API_URL = "https://tg-bot.silos3980.workers.dev";
-    const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
+    const tg = window.Telegram?.WebApp;
+    tg?.ready();
+    tg?.expand();
 
     let allLogs = [];
     let currentFilter = "all";
 
+    function notify(msg) {
+      if (tg?.showAlert) tg.showAlert(msg);
+      else alert(msg);
+    }
+
+    function getInitData() {
+      return tg?.initData || "";
+    }
+
     async function loadLogs() {
-      const res = await fetch(`${API_URL}/admin/logs`, {
-        headers: { "X-Tg-Init-Data": tg.initData }
-      });
-      if (!res.ok) {
-        document.getElementById("logsList").innerText = "Ошибка доступа";
-        return;
+      const listEl = document.getElementById("logsList");
+      listEl.innerText = "Загрузка...";
+      try {
+        const res = await fetch(`${API_URL}/admin/logs`, {
+          headers: {
+            "X-Tg-Init-Data": getInitData(),
+            "X-Telegram-Init-Data": getInitData()
+          }
+        });
+        const raw = await res.text();
+        if (!res.ok) {
+          listEl.innerText = `HTTP ${res.status}: ${raw || "Ошибка доступа"}`;
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        allLogs = Array.isArray(parsed) ? parsed : (parsed.logs || []);
+        renderLogs();
+      } catch (err) {
+        listEl.innerText = `Ошибка сети/CORS: ${err.message}`;
       }
-      allLogs = await res.json();
-      renderLogs();
     }
 
     function setFilter(type, el) {
@@ -109,18 +129,30 @@
     }
 
     function renderLogs() {
-      const list = allLogs.filter(l => currentFilter === "all" || l.action_type.includes(currentFilter));
+      const list = allLogs.filter(l => {
+        const kind = String(l.action_type || l.type || l.category || "gemini");
+        return currentFilter === "all" || kind.includes(currentFilter);
+      });
+
       document.getElementById("logsList").innerHTML = list.map(l => {
-        const time = new Date(l.created_at * 1000).toLocaleString("ru-RU", {
-          day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"
-        });
+        const kind = String(l.action_type || l.type || l.category || "gemini");
+        const title = l.title || l.message || "";
+        const details = l.details || (l.title && l.message ? l.message : "");
+        const ts = Number(l.created_at || 0);
+        const ms = ts > 1e12 ? ts : ts * 1000;
+        const time = ms
+          ? new Date(ms).toLocaleString("ru-RU", {
+              day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"
+            })
+          : "";
+
         return `
           <div class="log">
             <div class="log-head">
-              <span><span class="badge b-${l.action_type}">${l.action_type}</span> <b>${escapeHtml(l.title)}</b></span>
-              <span style="color:#888;font-size:11px">${time}</span>
+              <span><span class="badge b-${escapeHtml(kind)}">${escapeHtml(kind)}</span> <b>${escapeHtml(title)}</b></span>
+              <span style="color:#888;font-size:11px;white-space:nowrap">${time}</span>
             </div>
-            ${l.details ? `<div class="details">${escapeHtml(l.details)}</div>` : ""}
+            ${details ? `<div class="details">${escapeHtml(details)}</div>` : ""}
           </div>
         `;
       }).join("") || "Пока пусто";
@@ -129,27 +161,32 @@
     async function sendPost() {
       const text = document.getElementById("postText").value;
       if (!text.trim()) return;
-      const res = await fetch(`${API_URL}/admin/post`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Tg-Init-Data": tg.initData
-        },
-        body: JSON.stringify({ text, parse_mode: "HTML" })
-      });
-      const data = await res.json();
-      if (data.ok) {
-        document.getElementById("postText").value = "";
-        tg.showAlert("Опубликовано в канал!");
-        loadLogs();
-      } else {
-        tg.showAlert("Ошибка: " + (data.error || "неизвестно"));
+      try {
+        const res = await fetch(`${API_URL}/admin/post`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Tg-Init-Data": getInitData(),
+            "X-Telegram-Init-Data": getInitData()
+          },
+          body: JSON.stringify({ text, parse_mode: "HTML" })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          document.getElementById("postText").value = "";
+          notify("Опубликовано в канал!");
+          loadLogs();
+        } else {
+          notify("Ошибка: " + (data.error || `HTTP ${res.status}`));
+        }
+      } catch (err) {
+        notify("Ошибка сети/CORS: " + err.message);
       }
     }
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, s => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "'"
       }[s]));
     }
 
