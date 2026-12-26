@@ -64,12 +64,18 @@
       <button onclick="sendPost()">Опубликовать</button>
     </div>
   </div>
-
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <h3 style="margin:0">Активность Gemini и бота</h3>
-      <button onclick="loadLogs()" style="flex:none;padding:6px 10px;font-size:12px">Обновить</button>
+      <h3 style="margin:0">Редактор Gemini</h3>
+      <button onclick="clearChat()" style="flex:none;padding:6px 10px;font-size:12px;background:#2a2a2a">Очистить</button>
     </div>
+    <div id="chatBox" class="chat-box"></div>
+    <textarea id="chatInput" style="min-height:68px" placeholder="Спроси, что и когда выставить, или попроси черновик..."></textarea>
+    <div class="row">
+      <button id="chatSendBtn" onclick="sendChat()">Спросить Gemini</button>
+    </div>
+  </div>
+
     <div class="tabs">
       <button class="tab active" onclick="setFilter('all', this)">Все</button>
       <button class="tab" onclick="setFilter('search', this)">Поиск</button>
