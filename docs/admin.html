@@ -198,6 +198,76 @@
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "'"
       }[s]));
     }
+    let chatHistory = JSON.parse(localStorage.getItem("crownlog_chat") || "[]");
+
+    function renderChat() {
+      const box = document.getElementById("chatBox");
+      if (!chatHistory.length) {
+        box.innerHTML = `<div style="color:#888;font-size:12px">Gemini уже видит последние 12 записей из логов и текущее время по МСК.</div>`;
+        return;
+      }
+      box.innerHTML = chatHistory.map((m, idx) => `
+        <div class="msg msg-${m.role}">
+          <div>${escapeHtml(m.text)}</div>
+          ${m.role === "model" ? `<button class="use-draft" onclick="useDraft(${idx})">В поле поста</button>` : ""}
+        </div>
+      `).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function useDraft(idx) {
+      const item = chatHistory[idx];
+      if (!item) return;
+      document.getElementById("postText").value = item.text;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearChat() {
+      chatHistory = [];
+      localStorage.removeItem("crownlog_chat");
+      renderChat();
+    }
+
+    async function sendChat() {
+      const input = document.getElementById("chatInput");
+      const btn = document.getElementById("chatSendBtn");
+      const message = input.value.trim();
+      if (!message) return;
+
+      const prevHistory = [...chatHistory];
+      chatHistory.push({ role: "user", text: message });
+      input.value = "";
+      btn.disabled = true;
+      btn.innerText = "Думает...";
+      renderChat();
+
+      try {
+        const res = await fetch(`${API_URL}/admin/chat`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Tg-Init-Data": getInitData(),
+            "X-Telegram-Init-Data": getInitData()
+          },
+          body: JSON.stringify({ message, history: prevHistory })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          chatHistory.push({ role: "model", text: `Ошибка: ${data.error || res.status}` });
+        } else {
+          chatHistory.push({ role: "model", text: data.reply });
+          localStorage.setItem("crownlog_chat", JSON.stringify(chatHistory.slice(-20)));
+        }
+      } catch (err) {
+        chatHistory.push({ role: "model", text: `Ошибка сети: ${err.message}` });
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Спросить Gemini";
+        renderChat();
+      }
+    }
+
+    renderChat();
 
     loadLogs();
   </script>
