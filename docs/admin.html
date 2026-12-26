@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bot Admin</title>
-  <script src="https://telegram.org"></script>
+   <script src="https://telegram.org"></script>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
@@ -94,8 +94,11 @@
       else alert(msg);
     }
 
-    function getInitData() {
-      return tg?.initData || "";
+        function getInitData() {
+      if (tg?.initData) return tg.initData;
+      const hash = window.location.hash.replace(/^#/, "");
+      const params = new URLSearchParams(hash);
+      return params.get("tgWebAppData") || "";
     }
 
     async function loadLogs() {
