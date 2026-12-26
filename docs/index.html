@@ -137,6 +137,69 @@
 </section>
     <aside class="footnote"><span aria-hidden="true">ⓘ</span> Винрейт = победы / все игры, включая ничьи. В статистике — матчи 1×1 с колодой из 8 карт. <span id="excluded-note"></span></aside>
     <footer><span class="brand-footer">crownlog<span>.</span></span><span>Меньше догадок. Больше побед.</span><span>Неофициальный фан-проект · не связан с Supercell</span></footer>
+      <!-- Соцсети и бот -->
+<style>
+  .crown-socials {
+    margin: 24px auto 12px;
+    padding: 14px 16px;
+    max-width: 960px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .crown-socials a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: #1c1c1e;
+    border: 1px solid #2c2c2e;
+    color: #f2f2f7;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .crown-socials a:hover {
+    background: #2c2c2e;
+    border-color: #4da3ff;
+    transform: translateY(-1px);
+  }
+  .crown-socials svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+  }
+</style>
+
+<div class="crown-socials">
+  <!-- Личный Telegram -->
+  <a href="https://t.me/curuwu" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 15.47l-.4 5.03c.57 0 .82-.25 1.12-.54l2.69-2.56 5.57 4.07c1.02.56 1.76.27 2.02-.95l3.67-17.1c.33-1.53-.55-2.13-1.55-1.75L1.7 9.1c-1.47.57-1.45 1.39-.25 1.76l5.34 1.67 12.4-7.82c.59-.36 1.12-.16.68.2L9.04 15.47z"/></svg>
+    Автор в Telegram
+  </a>
+
+  <!-- GitHub -->
+  <a href="https://github.com/silos3980-create" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.72-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.21-1.49 3.18-1.18 3.18-1.18.62 1.59.23 2.77.11 3.06.73.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.27 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+    GitHub
+  </a>
+
+  <!-- Бот Crownlog -->
+  <a href="https://t.me/crownlog_bot" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a2 2 0 0 1 2 2v1h3a3 3 0 0 1 3 3v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a3 3 0 0 1 3-3h3V4a2 2 0 0 1 2-2zm-3 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM8 16.5c1 1 2.5 1.5 4 1.5s3-.5 4-1.5"/></svg>
+    Бот в Telegram
+  </a>
+
+  <!-- Telegram-канал -->
+  <a href="https://t.me/crownlog_cr" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 6v2h10v-2H7zm0 4v2h7v-2H7z"/></svg>
+    Канал Clash Royale
+  </a>
+</div>
   </main>
   <dialog id="deck-dialog" aria-labelledby="detail-title">
     <div class="dialog-heading"><div><p class="eyebrow" id="detail-mode">ДЕТАЛИ КОЛОДЫ</p><h2 id="detail-title">Боевой журнал</h2></div><button type="button" class="close-button" id="close-dialog" aria-label="Закрыть">×</button></div>
