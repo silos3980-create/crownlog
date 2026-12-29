@@ -25,6 +25,104 @@ function formatRanked(pol) {
   }
   return ` · ⚔️ ${league}`;
 }
+function isSeasonalBattle(battle) {
+  const arena = (battle?.arena?.name || "").toLowerCase();
+  const type = (battle?.type || "").toLowerCase();
+  return arena.includes("seasonal") || type.includes("seasonal");
+}
+
+function getSeasonalInfo() {
+  const player = state.profile || state.stats?.player || {};
+  const rawTrophies = Number(player.trophies ?? state.stats?.player?.trophies ?? 0);
+  const arenaName = (player.arena?.name || "").toLowerCase();
+  const battles = [...state.battles.values()].filter(isSeasonalBattle);
+
+  let seasonal = 0;
+  if (rawTrophies > 14000) {
+    seasonal = rawTrophies - 14000;
+  } else {
+    for (const [key, val] of Object.entries(player)) {
+      if (key.toLowerCase().includes("season") && val && typeof val === "object" && Number.isFinite(val.trophies)) {
+        seasonal = val.trophies > 14000 ? val.trophies - 14000 : val.trophies;
+        break;
+      }
+    }
+    if (!seasonal && battles.length) {
+      const tag = (state.stats?.player?.tag || "").toUpperCase();
+      seasonal = battles.reduce((sum, b) => {
+        const me = (b.team || []).find((p) => p.tag?.toUpperCase() === tag) || b.team?.[0];
+        return sum + Number(me?.trophyChange || 0);
+      }, 0);
+    }
+  }
+
+  seasonal = Math.max(0, seasonal);
+  const active = rawTrophies >= 14000 || seasonal > 0 || arenaName.includes("seasonal");
+  if (!active) return null;
+
+  const stage = seasonal >= 500 || arenaName.includes("ii") || arenaName.includes("2") ? 2 : 1;
+  const stageProgress = Math.min(500, stage === 1 ? seasonal : seasonal - 500);
+  return {
+    stage,
+    seasonal,
+    total: 14000 + seasonal,
+    stageProgress,
+    percent: Math.round((stageProgress / 500) * 100),
+    capped: seasonal >= 1000
+  };
+}
+
+function getArena2Bans() {
+  const tag = (state.stats?.player?.tag || "").toUpperCase();
+  const winsByCard = new Map();
+  for (const battle of state.battles.values()) {
+    if (!isSeasonalBattle(battle)) continue;
+    const arena = (battle.arena?.name || "").toLowerCase();
+    if (arena.includes("ii") || arena.includes("2")) continue;
+    const me = (battle.team || []).find((p) => p.tag?.toUpperCase() === tag) || battle.team?.[0];
+    const foe = (battle.opponent || [])[0];
+    if (!me || !foe || Number(me.crowns || 0) <= Number(foe.crowns || 0)) continue;
+    for (const card of me.cards || []) {
+      const entry = winsByCard.get(card.id) || { card, wins: 0 };
+      entry.wins += 1;
+      winsByCard.set(card.id, entry);
+    }
+  }
+  return [...winsByCard.values()].sort((a, b) => b.wins - a.wins).slice(0, 8);
+}
+
+function renderSeasonalBlock() {
+  const anchor = $("player-trophies");
+  if (!anchor) return;
+  let box = $("seasonal-box");
+  const info = getSeasonalInfo();
+  if (!info) {
+    if (box) box.remove();
+    return;
+  }
+  if (!box) {
+    box = element("div", "seasonal-box");
+    box.id = "seasonal-box";
+    anchor.insertAdjacentElement("afterend", box);
+  }
+  const head = element("div", "seasonal-head");
+  head.append(
+    element("span", "", `Сезонная арена ${info.stage}${info.capped ? " · Максимум" : ""}`),
+    element("span", "", `${number.format(info.total)} (${info.stageProgress} / 500)`)
+  );
+  const parts = [head, progress(info.percent)];
+  if (info.stage === 2) {
+    const bans = getArena2Bans();
+    if (bans.length) {
+      parts.push(
+        element("p", "muted small", "Оценка бана 8 карт (по победам на 1-й сезонной арене):"),
+        cardStrip(bans.map((item) => item.card))
+      );
+    }
+  }
+  box.replaceChildren(...parts);
+}
+
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -113,12 +211,42 @@ function formatDate(value) {
   });
 }
 
+function matchesMode(match, mode = state.mode) {
+  if (mode === "All") return true;
+  if (mode === "Seasonal") return isSeasonalBattle(state.battles.get(match.battleTime));
+  return match.mode === mode;
+}
+
+function aggregateMatches(list) {
+  const games = list.length;
+  const wins = list.filter((m) => m.result === "wins").length;
+  const losses = list.filter((m) => m.result === "losses").length;
+  const draws = list.filter((m) => m.result === "draws").length;
+  const crowns = list.reduce((sum, m) => sum + Number(m.crowns || 0), 0);
+  return {
+    games,
+    wins,
+    losses,
+    draws,
+    winRate: games ? (wins / games) * 100 : 0,
+    averageCrowns: games ? Number((crowns / games).toFixed(2)) : 0
+  };
+}
+
 function selectedMetrics(deck) {
-  return state.mode === "All" ? deck : deck.modes[state.mode];
+  if (state.mode === "All") return deck;
+  if (state.mode === "Seasonal") {
+    return aggregateMatches(state.stats.matches.filter((m) => m.deckId === deck.id && matchesMode(m, "Seasonal")));
+  }
+  return deck.modes[state.mode];
 }
 
 function renderSummary() {
-  const stats = state.mode === "All" ? state.stats.summary : state.stats.modes[state.mode];
+    const stats = state.mode === "All"
+    ? state.stats.summary
+    : state.mode === "Seasonal"
+      ? aggregateMatches(state.stats.matches.filter((m) => matchesMode(m, "Seasonal")))
+      : state.stats.modes[state.mode];
   const cards = [
     ["Всего боёв <span style=\"color:#ff4d4d;font-size:1.15em;font-weight:700;\">(больше 30 дней неактив не выдаст данные)</span>", number.format(stats.games), "В выбранном режиме", "⚔️"],
     ["Винрейт", percent(stats.winRate), "Каждая победа имеет значение", "↗", true],
@@ -163,7 +291,10 @@ label.innerHTML = title;
 
 function renderDecks() {
   const decks = state.stats.decks.filter((deck) => selectedMetrics(deck)?.games > 0);
-  const lastPlayedInMode = (deck) => state.mode === "All" ? deck.lastPlayed : state.stats.matches.find((match) => match.deckId === deck.id && match.mode === state.mode)?.battleTime || deck.lastPlayed;
+    const lastPlayedInMode = (deck) => state.mode === "All"
+    ? deck.lastPlayed
+    : state.stats.matches.find((match) => match.deckId === deck.id && matchesMode(match))?.battleTime || deck.lastPlayed;
+  
   decks.sort((a, b) => state.sort === "recent" ? lastPlayedInMode(b).localeCompare(lastPlayedInMode(a)) :
     selectedMetrics(b)[state.sort] - selectedMetrics(a)[state.sort] || b.games - a.games);
   $("deck-count").textContent = decks.length;
@@ -198,8 +329,7 @@ function renderDecks() {
 
 
 function deckMatches() {
-  return state.stats.matches.filter((match) => match.deckId === state.deck.id &&
-    (state.mode === "All" || match.mode === state.mode));
+  return state.stats.matches.filter((match) => match.deckId === state.deck.id && matchesMode(match));
 }
 
 function participants(battle) {
@@ -275,11 +405,14 @@ function render() {
   $("player-name").textContent = stats.player.name || "Твой следующий рекорд";
   $("player-tag").textContent = stats.player.tag || "Тег ещё не настроен";
   $("player-clan").textContent = stats.player.clan ? ` · ${stats.player.clan}` : "";
-    const baseTrophies = Number.isFinite(stats.player.trophies)
-    ? `♜ ${number.format(stats.player.trophies)} трофеев`
+      const seasonalInfo = getSeasonalInfo();
+  const trophyCount = seasonalInfo ? seasonalInfo.total : stats.player.trophies;
+  const baseTrophies = Number.isFinite(trophyCount)
+    ? `♜ ${number.format(trophyCount)} трофеев`
     : `♜ ${Number.isFinite(stats.player.startingTrophies) ? number.format(stats.player.startingTrophies) : "—"} трофеев перед последним боем`;
   const polData = state.profile?.currentPathOfLegendSeasonResult || stats.player.ranked;
   $("player-trophies").textContent = `${baseTrophies}${formatRanked(polData)}`;
+  renderSeasonalBlock();
   $("updated-at").textContent = stats.updatedAt ? `Данные обновлены ${formatDate(stats.updatedAt)}` : "Ожидаем первый сбор";
   $("archive-note").textContent = `В архиве ${number.format(stats.archivedBattles)} боёв`;
   $("excluded-note").textContent = stats.excludedBattles ? `Не учтено: ${stats.excludedBattles}.` : "";
