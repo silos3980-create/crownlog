@@ -30,7 +30,6 @@ function isSeasonalBattle(battle) {
   const type = (battle?.type || "").toLowerCase();
   return arena.includes("seasonal") || type.includes("seasonal");
 }
-
 function getSeasonalInfo() {
   const player = state.profile || state.stats?.player || {};
   const tag = (state.stats?.player?.tag || "").toUpperCase();
@@ -43,28 +42,32 @@ function getSeasonalInfo() {
   const getMe = (b) => (b.team || []).find((p) => p.tag?.toUpperCase() === tag) || b.team?.[0];
   let seasonal = null;
 
-  // 1. Точные трофеи из профиля (если API отдал > 14000 или прогресс сезонной дороги)
-  if (rawTrophies > 14000) {
+  // 1. Самый свежий сезонный бой: startingTrophies + trophyChange
+  const latestWithStart = battles.find((b) => Number.isFinite(getMe(b)?.startingTrophies));
+  if (latestWithStart) {
+    const me = getMe(latestWithStart);
+    const after = me.startingTrophies + Number(me.trophyChange || 0);
+    if (after >= 14000) seasonal = after - 14000;
+    else if (after > 0 && after <= 1000) seasonal = after;
+  }
+
+  // 2. Прямое поле trophies > 14000
+  if (seasonal === null && rawTrophies > 14000) {
     seasonal = rawTrophies - 14000;
-  } else if (player.progress && typeof player.progress === "object") {
-    for (const [key, val] of Object.entries(player.progress)) {
-      if (key.toLowerCase().includes("season") && Number.isFinite(val?.trophies)) {
-        seasonal = val.trophies > 14000 ? val.trophies - 14000 : val.trophies;
-        break;
-      }
+  }
+
+  // 3. Самый свежий ключ из player.progress (берём последний по имени/дате, а не первый)
+  if (seasonal === null && player.progress && typeof player.progress === "object") {
+    const entries = Object.entries(player.progress)
+      .filter(([k, v]) => k.toLowerCase().includes("season") && Number.isFinite(v?.trophies))
+      .sort(([a], [b]) => b.localeCompare(a));
+    if (entries.length) {
+      const t = entries[0][1].trophies;
+      seasonal = t > 14000 ? t - 14000 : t;
     }
   }
 
-  // 2. Точные кубки из самого свежего сезонного боя (startingTrophies + trophyChange)
-  if (seasonal === null && battles.length) {
-    const latestMe = getMe(battles[0]);
-    if (Number.isFinite(latestMe?.startingTrophies)) {
-      const after = latestMe.startingTrophies + Number(latestMe.trophyChange || 0);
-      seasonal = after >= 14000 ? after - 14000 : after;
-    }
-  }
-
-  // 3. Фолбэк: сумма trophyChange по архиву
+  // 4. Последний фолбэк: сумма trophyChange
   if (seasonal === null && battles.length) {
     seasonal = battles.reduce((sum, b) => sum + Number(getMe(b)?.trophyChange || 0), 0);
   }
