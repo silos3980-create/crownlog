@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-28T20:54:20Z",
+  "fetchedAt": "2026-12-29T11:26:54Z",
   "player": {
     "tag": "#2098L9UP0C",
     "name": "lost in prime?",
@@ -52,7 +52,7 @@
         "level": 15,
         "maxLevel": 16,
         "rarity": "common",
-        "count": 3643,
+        "count": 3635,
         "elixirCost": 3,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/yHGpoEnmUWPGV_hBbhn-Kk-Bs838OjGzWzJJlQpQKQA.png"
@@ -107,7 +107,7 @@
         "maxLevel": 14,
         "maxEvolutionLevel": 2,
         "rarity": "rare",
-        "count": 537,
+        "count": 1389,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/Fmltc4j3Ve9vO_xhHHPEO3PRP3SmU2oKp2zkZQHRZT4.png",
@@ -122,7 +122,7 @@
         "maxLevel": 14,
         "maxEvolutionLevel": 3,
         "rarity": "rare",
-        "count": 999,
+        "count": 1000,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/Tex1C48UTq9FKtAX-3tzG0FJmc9jzncUZG3bb5Vf-Ds.png",
@@ -163,7 +163,7 @@
         "level": 11,
         "maxLevel": 14,
         "rarity": "rare",
-        "count": 1499,
+        "count": 1609,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/l8ZdzzNLcwB4u7ihGgxNFQOjCT_njFuAhZr7D6PRF7E.png"
@@ -315,7 +315,7 @@
         "level": 14,
         "maxLevel": 16,
         "rarity": "common",
-        "count": 4121,
+        "count": 4163,
         "elixirCost": 1,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/16-BqusVvynIgYI8_Jci3LDC-r8AI_xaIYLgXqtlmS8.png"
@@ -411,7 +411,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 7818,
+        "count": 7874,
         "elixirCost": 2,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/7dxh2-yCBy1x44GrBaL29vjqnEEeJXHEAlsi5g6D1eY.png",
@@ -569,7 +569,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 4008,
+        "count": 4000,
         "elixirCost": 6,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/mnlRaNtmfpQx2e6mp70sLd0ND-pKPF70Cf87_agEKg4.png",
@@ -683,7 +683,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 4192,
+        "count": 4184,
         "elixirCost": 2,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/7MaJLa6hK9WN2_VIshuh5DIDfGwm0wEv98gXtAxLDPs.png",
@@ -860,7 +860,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 5659,
+        "count": 5797,
         "elixirCost": 5,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/Wyjq5l0IXHTkX9Rmpap6HaH08MvjbxFp1xBO9a47YSI.png",
@@ -889,7 +889,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 1730,
+        "count": 7337,
         "elixirCost": 6,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/C88C5JH_F3lLZj6K-tLcMo5DPjrFmvzIb1R2M6xCfTE.png",
@@ -1133,7 +1133,7 @@
         "maxLevel": 8,
         "maxEvolutionLevel": 2,
         "rarity": "legendary",
-        "count": 7,
+        "count": 11,
         "elixirCost": 3,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/W3dkw0HTw9n1jB-zbknY2w3wHuyuLxSRIAV5fUT1SEY.png",
@@ -1226,7 +1226,7 @@
         "level": 15,
         "maxLevel": 16,
         "rarity": "common",
-        "count": 1600,
+        "count": 1592,
         "elixirCost": 3,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/LPg7AGjGI3_xmi7gLLgGC50yKM1jJ2teWkZfoHJcIZo.png"
@@ -1240,7 +1240,7 @@
         "maxLevel": 11,
         "maxEvolutionLevel": 1,
         "rarity": "epic",
-        "count": 136,
+        "count": 138,
         "elixirCost": 5,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/9XL5BP2mqzV8kza6KF8rOxrpCZTyuGLp2l413DTjEoM.png",
@@ -1253,7 +1253,7 @@
         "level": 10,
         "maxLevel": 14,
         "rarity": "rare",
-        "count": 1138,
+        "count": 1154,
         "elixirCost": 1,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/GITl06sa2nGRLPvboyXbGEv5E3I-wAwn1Eqa5esggbc.png"
@@ -1301,7 +1301,7 @@
         "level": 12,
         "maxLevel": 14,
         "rarity": "rare",
-        "count": 2196,
+        "count": 2195,
         "elixirCost": 6,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/BGLo3Grsp81c72EpxLLk-Sofk3VY56zahnUNOv3JcT0.png"
@@ -1477,13 +1477,13 @@
       {
         "name": "Lumberjack",
         "id": 26000035,
-        "level": 6,
+        "level": 7,
         "starLevel": 1,
         "evolutionLevel": 1,
         "maxLevel": 8,
         "maxEvolutionLevel": 1,
         "rarity": "legendary",
-        "count": 17,
+        "count": 3,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/E6RWrnCuk13xMX5OE1EQtLEKTZQV6B78d00y8PlXt6Q.png",
@@ -1523,7 +1523,7 @@
         "level": 4,
         "maxLevel": 6,
         "rarity": "champion",
-        "count": 4,
+        "count": 11,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/dCd69_wN9f8DxwuqOGtR4QgWhHIPIaTNxZ1e23RzAAc.png"
