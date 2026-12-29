@@ -973,3 +973,45 @@ dialog::backdrop {
       margin-top: 6px; padding: 4px 8px; font-size: 11px;
       background: #2a2a2a; color: #ddd; flex: none;
     }
+.seasonal-box {
+  width: 100%;
+  min-width: 220px;
+  max-width: 340px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #151923;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.seasonal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.seasonal-box .small {
+  margin: 9px 0 6px;
+}
+
+.seasonal-box .deck-cards {
+  flex-wrap: wrap;
+}
+
+.seasonal-box .card-icon,
+.seasonal-box .card-fallback {
+  width: 28px;
+  height: 36px;
+}
+
+@media (max-width: 700px) {
+  .seasonal-box {
+    max-width: none;
+  }
+}
