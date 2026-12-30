@@ -63,10 +63,56 @@
       <div class="table-scroll"><table class="deck-table"><caption class="sr-only">Статистика всех колод для выбранного режима</caption><thead><tr><th scope="col">КОЛОДА / 8 КАРТ</th><th scope="col">ИГРЫ</th><th scope="col">В / П / Н</th><th scope="col">ВИНРЕЙТ</th><th scope="col">СР. КОРОНЫ</th><th scope="col"><span class="sr-only">Детали</span></th></tr></thead><tbody id="deck-rows"></tbody></table></div>
       <div class="empty-state" id="empty-state" hidden><span class="empty-icon" aria-hidden="true">♧</span><h3>История начинается здесь</h3><p>После первого запуска GitHub Actions здесь появятся твои колоды и результаты боёв.</p></div>
     </section>
-    <details class="panel arsenal-panel">
-  <summary style="cursor:pointer;font-weight:700;font-size:18px;padding:14px;">Мои карты и доступные колоды (нажми, чтобы открыть / скрыть)</summary>
-  <div style="padding: 0 14px 14px;">
-      <div class="section-heading"><div><p class="eyebrow">ИГРАЙ ТЕМ, ЧТО ПРОКАЧАНО</p><h2 id="arsenal-title">Мои карты и доступные колоды</h2></div><span class="count" id="collection-count">0 карт</span></div>
+    <style>
+  details.arsenal-panel > summary.arsenal-toggle {
+    list-style: none !important;
+    cursor: pointer !important;
+    padding: 16px 20px !important;
+    margin: 0 !important;
+    color: #f2f5fa !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    background: transparent !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+  }
+  details.arsenal-panel > summary.arsenal-toggle::-webkit-details-marker {
+    display: none !important;
+  }
+  details.arsenal-panel > summary.arsenal-toggle .arsenal-arrow {
+    color: #9aa4b5 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+  }
+  details.arsenal-panel[open] > summary.arsenal-toggle .arsenal-arrow {
+    transform: rotate(180deg) !important;
+  }
+  details.arsenal-panel > summary.arsenal-toggle .eyebrow {
+    display: block !important;
+    margin: 0 0 4px 0 !important;
+    color: #8e98aa !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: .08em !important;
+  }
+</style>
+
+<details class="panel arsenal-panel">
+  <summary class="arsenal-toggle">
+    <span>
+      <span class="eyebrow">ТВОЙ АРСЕНАЛ</span>
+      <span id="arsenal-title">Мои карты и доступные колоды</span>
+    </span>
+    <span class="arsenal-arrow">Открыть ▾</span>
+  </summary>
+  <div style="padding: 0 20px 20px;">
+    <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+      <span class="count" id="collection-count">0 карт</span>
+    </div>
       <p class="section-description">Подбор по уровню: твои колоды, замеченные у соперников и базовые шаблоны. Это не рейтинг текущей меты и не прогноз побед.</p>
       <div class="arsenal-controls">
         <label for="minimum-level">Прокачано — это уровень от<select id="minimum-level"><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14" selected>14</option><option value="15">15</option><option value="16">16</option></select></label>
