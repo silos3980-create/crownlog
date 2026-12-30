@@ -108,19 +108,15 @@ function getArena2Bans() {
 }
 
 function renderSeasonalBlock() {
-  const anchor = $("player-trophies");
-  if (!anchor) return;
-  let box = $("seasonal-box");
+  const box = $("seasonal-box");
+  if (!box) return;
   const info = getSeasonalInfo();
   if (!info) {
-    if (box) box.remove();
+    box.hidden = true;
+    box.replaceChildren();
     return;
   }
-  if (!box) {
-    box = element("div", "seasonal-box");
-    box.id = "seasonal-box";
-    anchor.insertAdjacentElement("afterend", box);
-  }
+  box.hidden = false;
   const head = element("div", "seasonal-head");
   head.append(
     element("span", "", `Сезонная арена ${info.stage}${info.capped ? " · Максимум" : ""}`),
@@ -138,7 +134,6 @@ function renderSeasonalBlock() {
   }
   box.replaceChildren(...parts);
 }
-
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
