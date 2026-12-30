@@ -96,14 +96,20 @@
   details.arsenal-panel[open] > summary.arsenal-toggle .arsenal-arrow {
     transform: rotate(180deg) !important;
   }
-  details.arsenal-panel > summary.arsenal-toggle .eyebrow {
-    display: block !important;
-    margin: 0 0 2px 0 !important;
-    color: #8e98aa !important;
-    font-size: 10px !important;
-    font-weight: 700 !important;
-    letter-spacing: .08em !important;
-  }
+  details.arsenal-panel > summary.arsenal-toggle .arsenal-arrow {
+  display: inline-block !important;
+  width: 10px !important;
+  height: 10px !important;
+  border-right: 2px solid #9aa4b5 !important;
+  border-bottom: 2px solid #9aa4b5 !important;
+  transform: rotate(45deg) !important;
+  transition: transform .15s ease !important;
+  margin-right: 4px !important;
+  flex: 0 0 auto !important;
+}
+details.arsenal-panel[open] > summary.arsenal-toggle .arsenal-arrow {
+  transform: rotate(-135deg) !important;
+}
     </style>
 <details class="panel arsenal-panel">
   <summary class="arsenal-toggle">
@@ -111,7 +117,7 @@
       <span class="eyebrow">ТВОЙ АРСЕНАЛ</span>
       <span id="arsenal-title">Мои карты и доступные колоды</span>
     </span>
-    <span class="arsenal-arrow">Открыть ▾</span>
+    <span class="arsenal-arrow">↑</span>
   </summary>
   <div style="padding: 0 20px 20px;">
     <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
