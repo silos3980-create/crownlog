@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-30T06:45:41Z",
+  "fetchedAt": "2026-12-30T14:44:39Z",
   "player": {
     "tag": "#2098L9UP0C",
     "name": "lost in prime?",
@@ -76,7 +76,7 @@
         "level": 12,
         "maxLevel": 14,
         "rarity": "rare",
-        "count": 1255,
+        "count": 1254,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/lZD9MILQv7O-P3XBr_xOLS5idwuz3_7Ws9G60U36yhc.png"
@@ -138,7 +138,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 2,
         "rarity": "common",
-        "count": 8630,
+        "count": 8622,
         "elixirCost": 2,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/X_DQUye_OaS3QN6VC9CPw05Fit7wvSm3XegXIXKP--0.png",
@@ -163,7 +163,7 @@
         "level": 11,
         "maxLevel": 14,
         "rarity": "rare",
-        "count": 1609,
+        "count": 1719,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/l8ZdzzNLcwB4u7ihGgxNFQOjCT_njFuAhZr7D6PRF7E.png"
@@ -265,13 +265,13 @@
       {
         "name": "Cannon",
         "id": 27000000,
-        "level": 15,
+        "level": 16,
         "starLevel": 3,
         "evolutionLevel": 1,
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 7500,
+        "count": 0,
         "elixirCost": 3,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/nZK1y-beLxO5vnlyUhK6-2zH2NzXJwqykcosqQ1cmZ8.png",
@@ -353,7 +353,7 @@
         "starLevel": 1,
         "maxLevel": 16,
         "rarity": "common",
-        "count": 3089,
+        "count": 3227,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/qPOtg9uONh47_NLxGhhFc_ww9PlZ6z3Ry507q1NZUXs.png"
@@ -411,7 +411,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 7874,
+        "count": 7898,
         "elixirCost": 2,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/7dxh2-yCBy1x44GrBaL29vjqnEEeJXHEAlsi5g6D1eY.png",
@@ -438,7 +438,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 2221,
+        "count": 2771,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/lPOSw6H7YOHq2miSCrf7ZDL3ANjhJdPPDYOTujdNrVE.png",
@@ -569,7 +569,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 3984,
+        "count": 3976,
         "elixirCost": 6,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/mnlRaNtmfpQx2e6mp70sLd0ND-pKPF70Cf87_agEKg4.png",
@@ -596,7 +596,7 @@
         "maxLevel": 14,
         "maxEvolutionLevel": 1,
         "rarity": "rare",
-        "count": 409,
+        "count": 408,
         "elixirCost": 5,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/ASSQJG_MoVq9e81HZzo4bynMnyLNpNJMfSLb3hqydOw.png",
@@ -1226,7 +1226,7 @@
         "level": 15,
         "maxLevel": 16,
         "rarity": "common",
-        "count": 1592,
+        "count": 1584,
         "elixirCost": 3,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/LPg7AGjGI3_xmi7gLLgGC50yKM1jJ2teWkZfoHJcIZo.png"
@@ -1287,6 +1287,7 @@
         "name": "Cannon Cart",
         "id": 26000054,
         "level": 9,
+        "starLevel": 1,
         "maxLevel": 11,
         "rarity": "epic",
         "count": 221,
@@ -1354,7 +1355,7 @@
         "level": 5,
         "maxLevel": 8,
         "rarity": "legendary",
-        "count": 25,
+        "count": 27,
         "elixirCost": 5,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/-iLlotr6GCFndL_1BSBqWBb6DnsHBhLerd5EblZDNfU.png"
@@ -1533,6 +1534,7 @@
         "name": "Royal Ghost",
         "id": 26000050,
         "level": 5,
+        "starLevel": 1,
         "evolutionLevel": 1,
         "maxLevel": 8,
         "maxEvolutionLevel": 1,
