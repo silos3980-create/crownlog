@@ -137,6 +137,304 @@
     </div>
   </details>
 </section>
+    <!-- ================= СОПЕРНИКИ ================= -->
+<style>
+  .opp-panel { margin-top: 18px; }
+  .opp-grid { display: grid; gap: 10px; }
+  .opp-row {
+    display: flex; gap: 10px; align-items: center;
+    padding: 10px; border-radius: 14px;
+    background: #151922; border: 1px solid #232a38;
+  }
+  .opp-row.loss { border-color: #5a2a2a; background: #1d1416; }
+  .opp-row.win { border-color: #2c4a2c; }
+  .opp-main { flex: 1; min-width: 0; }
+  .opp-name { font-weight: 700; font-size: 14px; }
+  .opp-sub { font-size: 12px; color: #8e98aa; margin-top: 2px; }
+  .opp-score { font-weight: 800; font-size: 15px; white-space: nowrap; }
+  .opp-deck { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .opp-deck img { width: 26px; height: 30px; border-radius: 6px; object-fit: cover; background: #0d1017; }
+  .opp-deck span { font-size: 11px; color: #c9d2e3; background: #10141c; padding: 2px 5px; border-radius: 6px; }
+  .opp-bar { height: 6px; background: #232a38; border-radius: 99px; overflow: hidden; margin-top: 4px; }
+  .opp-bar > i { display: block; height: 100%; background: #e05a5a; }
+  .opp-card-stat { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; padding: 6px 0; border-bottom: 1px solid #1d2330; }
+  .opp-empty { color: #8e98aa; font-size: 13px; padding: 8px 0; }
+</style>
+
+<section class="panel opp-panel" id="opponents-panel" aria-labelledby="opp-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">РАЗБОР БОЁВ</p>
+      <h2 id="opp-title">Соперники и контры</h2>
+    </div>
+    <span class="count" id="opp-count">—</span>
+  </div>
+  <p class="section-description">Последние противники, частые встречи и карты, которые чаще всего приносят тебе поражения.</p>
+
+  <details class="collection-details" open>
+    <summary style="cursor:pointer;font-weight:600;padding:10px 0;">Последние противники</summary>
+    <div id="opp-last" class="opp-grid"></div>
+  </details>
+
+  <details class="collection-details">
+    <summary style="cursor:pointer;font-weight:600;padding:10px 0;">Кого встречаю чаще всего</summary>
+    <div id="opp-frequent" class="opp-grid"></div>
+  </details>
+
+  <details class="collection-details">
+    <summary style="cursor:pointer;font-weight:600;padding:10px 0;">Карты, которые меня контрят</summary>
+    <div id="opp-contra" class="opp-grid"></div>
+  </details>
+
+  <details class="collection-details">
+    <summary style="cursor:pointer;font-weight:600;padding:10px 0;">Последние поражения</summary>
+    <div id="opp-losses" class="opp-grid"></div>
+  </details>
+</section>
+
+<script>
+(function () {
+  const CARD_RU = {
+    // можно дополнить, но если нет — покажем английское имя
+  };
+
+  function parseBattleTime(t) {
+    if (!t) return 0;
+    const m = String(t).match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})/);
+    if (!m) return 0;
+    return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]);
+  }
+
+  function getSide(b, key) {
+    const arr = b[key];
+    return Array.isArray(arr) ? arr[0] : arr;
+  }
+
+  function cardsOf(side) {
+    if (!side) return [];
+    return side.cards || side.deck || side.collection || [];
+  }
+
+  function cardName(c) {
+    return c.name || c.title || c.id || "card";
+  }
+
+  function cardIcon(c) {
+    return c.iconUrls?.medium || c.iconUrls?.small || c.icon || "";
+  }
+
+  function isWin(b) {
+    const me = getSide(b, "team");
+    const op = getSide(b, "opponent");
+    const mc = me?.crowns ?? 0;
+    const oc = op?.crowns ?? 0;
+    if (mc > oc) return true;
+    if (mc < oc) return false;
+    return null;
+  }
+
+  function deckHtml(cards) {
+    return cards.slice(0, 8).map((c) => {
+      const icon = cardIcon(c);
+      const name = cardName(c);
+      return icon
+        ? `<img src="${icon}" alt="${name}" title="${name}" loading="lazy">`
+        : `<span>${name}</span>`;
+    }).join("");
+  }
+
+  async function findBattles() {
+    // 1) window.state
+    const st = window.state;
+    const candidates = [
+      st?.battles,
+      st?.profile?.battles,
+      st?.battleLog,
+      st?.data?.battles,
+      st?.player?.battles,
+    ].filter(Array.isArray);
+    if (candidates.length) return candidates.sort((a, b) => b.length - a.length)[0];
+
+    // 2) localStorage: ищем массив объектов с battleTime/opponent
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        const raw = localStorage.getItem(k);
+        if (!raw || raw.length < 50) continue;
+        if (!raw.includes("battleTime") && !raw.includes("opponent")) continue;
+        const parsed = JSON.parse(raw);
+        const arr = Array.isArray(parsed) ? parsed
+          : Array.isArray(parsed?.battles) ? parsed.battles
+          : Array.isArray(parsed?.data) ? parsed.data
+          : null;
+        if (arr && arr.length && (arr[0].battleTime || arr[0].opponent)) return arr;
+      }
+    } catch (e) {}
+
+    // 3) IndexedDB (если есть)
+    try {
+      if (indexedDB.databases) {
+        const dbs = await indexedDB.databases();
+        for (const info of dbs) {
+          const db = await new Promise((res, rej) => {
+            const r = indexedDB.open(info.name);
+            r.onsuccess = () => res(r.result);
+            r.onerror = () => rej(r.error);
+          });
+          for (const storeName of Array.from(db.objectStoreNames)) {
+            const tx = db.transaction(storeName, "readonly");
+            const store = tx.objectStore(storeName);
+            const all = await new Promise((res) => {
+              const req = store.getAll();
+              req.onsuccess = () => res(req.result || []);
+              req.onerror = () => res([]);
+            });
+            const arr = all.find((x) => Array.isArray(x) && x.length && (x[0].battleTime || x[0].opponent));
+            if (arr) return arr;
+            const nested = all.find((x) => x && Array.isArray(x.battles) && x.battles.length);
+            if (nested) return nested.battles;
+          }
+        }
+      }
+    } catch (e) {}
+
+    return [];
+  }
+
+  function render() {
+    findBattles().then((battles) => {
+      const countEl = document.getElementById("opp-count");
+      const lastEl = document.getElementById("opp-last");
+      const freqEl = document.getElementById("opp-frequent");
+      const contraEl = document.getElementById("opp-contra");
+      const lossEl = document.getElementById("opp-losses");
+      if (!lastEl) return;
+
+      if (!battles || !battles.length) {
+        countEl.textContent = "0 боёв";
+        lastEl.innerHTML = `<div class="opp-empty">Бои не найдены. Если они лежат в другом месте — скажи ключ localStorage, поправим одну строчку.</div>`;
+        freqEl.innerHTML = "";
+        contraEl.innerHTML = "";
+        lossEl.innerHTML = "";
+        return;
+      }
+
+      // нормализуем
+      const rows = battles.map((b) => {
+        const me = getSide(b, "team");
+        const op = getSide(b, "opponent");
+        return {
+          raw: b,
+          time: parseBattleTime(b.battleTime),
+          mode: b.gameMode || b.type || "",
+          myCrowns: me?.crowns ?? 0,
+          opCrowns: op?.crowns ?? 0,
+          opName: op?.name || "Без имени",
+          opTag: op?.tag || "",
+          opTrophies: op?.startingTrophies ?? op?.trophies ?? "",
+          opDeck: cardsOf(op),
+          win: isWin(b),
+        };
+      }).sort((a, b) => b.time - a.time);
+
+      countEl.textContent = `${rows.length} боёв`;
+
+      // 1) последние уникальные противники
+      const seen = new Set();
+      const lastUnique = [];
+      for (const r of rows) {
+        const key = r.opTag || r.opName;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        lastUnique.push(r);
+        if (lastUnique.length >= 20) break;
+      }
+
+      lastEl.innerHTML = lastUnique.map((r) => {
+        const cls = r.win === true ? "win" : r.win === false ? "loss" : "";
+        const date = r.time ? new Date(r.time).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+        return `<div class="opp-row ${cls}">
+          <div class="opp-main">
+            <div class="opp-name">${r.opName} <span class="opp-sub">${r.opTag}</span></div>
+            <div class="opp-sub">${date} · ${r.mode}${r.opTrophies ? ` · 🏆 ${r.opTrophies}` : ""}</div>
+            <div class="opp-deck">${deckHtml(r.opDeck)}</div>
+          </div>
+          <div class="opp-score">${r.myCrowns}:${r.opCrowns}</div>
+        </div>`;
+      }).join("") || `<div class="opp-empty">Пока нет данных.</div>`;
+
+      // 2) частые противники
+      const byOpp = new Map();
+      for (const r of rows) {
+        const key = r.opTag || r.opName;
+        if (!byOpp.has(key)) byOpp.set(key, { name: r.opName, tag: r.opTag, games: 0, wins: 0, losses: 0 });
+        const o = byOpp.get(key);
+        o.games++;
+        if (r.win === true) o.wins++;
+        else if (r.win === false) o.losses++;
+      }
+      const frequent = [...byOpp.values()].sort((a, b) => b.games - a.games).slice(0, 15);
+      freqEl.innerHTML = frequent.map((o) => {
+        const wr = o.games ? Math.round((o.wins / o.games) * 100) : 0;
+        return `<div class="opp-row">
+          <div class="opp-main">
+            <div class="opp-name">${o.name} <span class="opp-sub">${o.tag}</span></div>
+            <div class="opp-sub">Встреч: ${o.games} · Побед: ${o.wins} · Поражений: ${o.losses} · Винрейт: ${wr}%</div>
+          </div>
+        </div>`;
+      }).join("") || `<div class="opp-empty">Нет частых встреч.</div>`;
+
+      // 3) карты-контры: для каждой карты соперника считаем, как часто ты проигрывал, когда она была в колоде
+      const cardStats = new Map();
+      for (const r of rows) {
+        const seenCards = new Set();
+        for (const c of r.opDeck) {
+          const name = cardName(c);
+          if (seenCards.has(name)) continue;
+          seenCards.add(name);
+          if (!cardStats.has(name)) cardStats.set(name, { name, games: 0, losses: 0 });
+          const s = cardStats.get(name);
+          s.games++;
+          if (r.win === false) s.losses++;
+        }
+      }
+      const contras = [...cardStats.values()]
+        .filter((s) => s.games >= 3)
+        .map((s) => ({ ...s, lossRate: Math.round((s.losses / s.games) * 100) }))
+        .sort((a, b) => b.lossRate - a.lossRate || b.games - a.games)
+        .slice(0, 15);
+
+      contraEl.innerHTML = contras.map((s) => {
+        const ru = CARD_RU[s.name] || s.name;
+        return `<div class="opp-card-stat">
+          <span>${ru}</span>
+          <span>${s.losses}/${s.games} поражений · ${s.lossRate}%</span>
+          <div class="opp-bar" style="flex:0 0 80px;"><i style="width:${s.lossRate}%"></i></div>
+        </div>`;
+      }).join("") || `<div class="opp-empty">Пока мало данных для анализа контров.</div>`;
+
+      // 4) последние поражения
+      const losses = rows.filter((r) => r.win === false).slice(0, 15);
+      lossEl.innerHTML = losses.map((r) => {
+        const date = r.time ? new Date(r.time).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+        return `<div class="opp-row loss">
+          <div class="opp-main">
+            <div class="opp-name">${r.opName} <span class="opp-sub">${r.opTag}</span></div>
+            <div class="opp-sub">${date} · ${r.mode}</div>
+            <div class="opp-deck">${deckHtml(r.opDeck)}</div>
+          </div>
+          <div class="opp-score">${r.myCrowns}:${r.opCrowns}</div>
+        </div>`;
+      }).join("") || `<div class="opp-empty">Поражений нет — красава.</div>`;
+    });
+  }
+
+  // пробуем рендерить сразу и после события загрузки данных
+  setTimeout(render, 800);
+  window.addEventListener("crownlog:data", () => setTimeout(render, 300));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
+})();
+                                                  </script>
     <aside class="footnote"><span aria-hidden="true">ⓘ</span> Винрейт = победы / все игры, включая ничьи. В статистике — матчи 1×1 с колодой из 8 карт. <span id="excluded-note"></span></aside>
     <footer><span class="brand-footer">crownlog<span>.</span></span><span>Меньше догадок. Больше побед.</span><span>Неофициальный фан-проект · не связан с Supercell</span></footer>
       <!-- Соцсети и бот -->
