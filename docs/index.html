@@ -621,6 +621,38 @@ details.arsenal-panel[open] > summary.arsenal-toggle .arsenal-arrow {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
 })();
                                                   </script>
+    <!-- ================= КОЛЛЕКЦИЯ КАРТ ================= -->
+<style>
+  .col-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(84px, 1fr)); gap:8px; }
+  .col-tile { position:relative; background:#151922; border:1px solid #232a38; border-radius:12px; padding:8px 6px; text-align:center; }
+  .col-tile.evo { border-color:#8a4fff; }
+  .col-tile.hero { border-color:#ffb02e; }
+  .col-tile img { width:52px; height:62px; object-fit:contain; display:block; margin:0 auto 4px; }
+  .col-name { font-size:11px; color:#c9d2e3; line-height:1.15; min-height:26px; }
+  .col-lvl { font-size:10px; font-weight:800; color:#f2f5fa; background:#0d1017; display:inline-block; padding:2px 6px; border-radius:6px; margin-top:4px; }
+  .col-badge { position:absolute; top:4px; right:4px; font-size:9px; font-weight:800; padding:1px 5px; border-radius:5px; }
+  .col-badge.evo { background:#8a4fff; color:#fff; }
+  .col-badge.hero { background:#ffb02e; color:#231a00; }
+  .col-filters { display:flex; gap:6px; flex-wrap:wrap; margin:10px 0; }
+  .col-filters button { background:#1c1c1e; border:1px solid #2c2c2e; color:#c9d2e3; border-radius:10px; padding:6px 10px; font-size:12px; cursor:pointer; }
+  .col-filters button.active { background:#2f8cff; border-color:#2f8cff; color:#fff; }
+</style>
+
+<section class="panel" id="collection-panel">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">МОЯ КОЛЛЕКЦИЯ</p>
+      <h2>Карты, эво и герои</h2>
+    </div>
+    <span class="count" id="collection-total">0 карт</span>
+  </div>
+  <div class="col-filters" id="col-filters">
+    <button type="button" data-filter="all" class="active">Все</button>
+    <button type="button" data-filter="evo">Эволюции</button>
+    <button type="button" data-filter="hero">Герои</button>
+  </div>
+  <div id="col-grid" class="col-grid"></div>
+</section>
     <aside class="footnote"><span aria-hidden="true">ⓘ</span> Винрейт = победы / все игры, включая ничьи. В статистике — матчи 1×1 с колодой из 8 карт. <span id="excluded-note"></span></aside>
     <footer><span class="brand-footer">crownlog<span>.</span></span><span>Меньше догадок. Больше побед.</span><span>Неофициальный фан-проект · не связан с Supercell</span></footer>
       <!-- Соцсети и бот -->
