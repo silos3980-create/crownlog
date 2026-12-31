@@ -15,6 +15,52 @@
   <script src="app.js" defer></script>
   <script src="arsenal.js" defer></script>
 </head>
+  <script>
+(function(){
+  function renderCollection(){
+    const grid = document.getElementById("col-grid");
+    if (!grid) return;
+    const cards = window.state?.profile?.cards || [];
+    const ru = window.CARD_RU || {};
+    const filter = document.querySelector("#col-filters button.active")?.dataset.filter || "all";
+
+    let list = cards.slice();
+    if (filter === "evo") list = list.filter(c => (c.evolutionLevel || 0) > 0);
+    if (filter === "hero") list = list.filter(c => (c.heroLevel || 0) > 0);
+
+    document.getElementById("collection-total").textContent = cards.length + " карт";
+
+    grid.innerHTML = list.map(c => {
+      const isEvo = (c.evolutionLevel || 0) > 0;
+      const isHero = (c.heroLevel || 0) > 0;
+      const iconUrl = (isHero && c.iconUrls?.heroMedium)
+        || (isEvo && c.iconUrls?.evolutionMedium)
+        || c.iconUrls?.medium || "";
+      const name = ru[c.name] || c.name || ("Карта " + c.id);
+      const lvl = c.level || 0;
+      const cls = isHero ? "hero" : isEvo ? "evo" : "";
+      const badges = (isHero ? '<span class="col-badge hero">ГЕРОЙ</span>' : '')
+        + (isEvo && !isHero ? '<span class="col-badge evo">EVO</span>' : '');
+      return `<div class="col-tile ${cls}">
+        ${badges}
+        ${iconUrl ? `<img src="${iconUrl}" alt="${name}" loading="lazy">` : ""}
+        <div class="col-name">${name}</div>
+        <span class="col-lvl">ур. ${lvl}</span>
+      </div>`;
+    }).join("") || '<p class="muted">Нет данных о коллекции. Загрузи профиль.</p>';
+  }
+
+  document.getElementById("col-filters")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-filter]");
+    if (!btn) return;
+    document.querySelectorAll("#col-filters button").forEach(b => b.classList.toggle("active", b === btn));
+    renderCollection();
+  });
+
+  renderCollection();
+  window.addEventListener("crownlog:data", () => setTimeout(renderCollection, 400));
+})();
+  </script>
 <body>
   <a class="skip-link" href="#main">К статистике</a>
   <header class="topbar">
@@ -382,6 +428,7 @@ details.arsenal-panel[open] > summary.arsenal-toggle .arsenal-arrow {
   "Ronin": "Ронин",
   "Minion Giant": "Гигантский миньон",
   "Barbarian King": "Король варваров"
+    window.CARD_RU = CARD_RU;
   };
 
   function parseBattleTime(t) {
