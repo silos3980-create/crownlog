@@ -15,105 +15,443 @@
   <script src="app.js" defer></script>
   <script src="arsenal.js" defer></script>
 </head>
-  <script>
-(function(){
-  let cachedCards = [];
+  <!-- ================= КОЛЛЕКЦИЯ КАРТ (CANVAS ФОТО) ================= -->
+<style>
+  .col-toolbar { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; margin:10px 0; }
+  .col-filters { display:flex; gap:6px; flex-wrap:wrap; }
+  .col-filters button {
+    background:#1c1c1e; border:1px solid #2c2c2e; color:#c9d2e3;
+    border-radius:10px; padding:8px 12px; font-size:13px; font-weight:600; cursor:pointer;
+  }
+  .col-filters button.active { background:#2f8cff; border-color:#2f8cff; color:#fff; }
+  #col-sort {
+    background:#141a26; color:#e6ecf5; border:1px solid #2c3446;
+    border-radius:10px; padding:8px 10px; font-size:13px;
+  }
+  .col-actions { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; }
+  .col-canvas-wrap { margin-top:10px; }
+  #collection-canvas {
+    width:100%; height:auto; display:block;
+    border-radius:16px; border:1px solid #232a38; background:#0b0e14;
+  }
+</style>
 
-  function isHeroCard(c) {
+<section class="panel" id="collection-panel">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">МОЯ КОЛЛЕКЦИЯ</p>
+      <h2>Карты, эво и герои</h2>
+    </div>
+    <span class="count" id="collection-total">0 карт</span>
+  </div>
+
+  <div class="col-toolbar">
+    <div class="col-filters" id="col-filters">
+      <button type="button" data-filter="all" class="active">Все</button>
+      <button type="button" data-filter="evo">Эволюции</button>
+      <button type="button" data-filter="hero">Герои</button>
+    </div>
+    <select id="col-sort">
+      <option value="rarity">Сортировка: по редкости</option>
+      <option value="level">По уровню</option>
+      <option value="name">По названию</option>
+    </select>
+  </div>
+
+  <p class="section-description">Автоматическая картинка коллекции: иконки, русские названия, уровни и метки ЭВО/ГЕРОЙ.</p>
+
+  <div class="col-actions">
+    <button type="button" class="button primary-button" id="col-share-btn">📤 Поделиться фото</button>
+    <button type="button" class="button" id="col-download-btn">⬇️ Скачать PNG</button>
+  </div>
+
+  <div id="col-status" class="muted" style="margin:6px 0;">Загружаем профиль…</div>
+  <div class="col-canvas-wrap">
+    <canvas id="collection-canvas"></canvas>
+  </div>
+</section>
+
+<script>
+(function(){
+  const canvas = document.getElementById("collection-canvas");
+  const statusEl = document.getElementById("col-status");
+  const totalEl = document.getElementById("collection-total");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+
+  let allCards = [];
+  let player = { name: "Игрок", tag: "", trophies: 0, clan: "" };
+  let currentFilter = "all";
+  let currentSort = "rarity";
+  const imgCache = new Map();
+
+  function roundRect(c, x, y, w, h, r) {
+    r = Math.min(r, w/2, h/2);
+    c.beginPath();
+    c.moveTo(x+r, y);
+    c.arcTo(x+w, y, x+w, y+h, r);
+    c.arcTo(x+w, y+h, x, y+h, r);
+    c.arcTo(x, y+h, x, y, r);
+    c.arcTo(x, y, x+w, y, r);
+    c.closePath();
+  }
+
+  function isHero(c) {
     const evo = Number(c.evolutionLevel || 0);
     return (evo >= 2 && !!c.iconUrls?.heroMedium) || Number(c.heroLevel || 0) > 0;
   }
-
-  function isEvoCard(c) {
+  function isEvo(c) {
     const evo = Number(c.evolutionLevel || 0);
-    return !isHeroCard(c) && (evo >= 1 || !!c.iconUrls?.evolutionMedium);
+    return !isHero(c) && (evo >= 1 || !!c.iconUrls?.evolutionMedium);
+  }
+  function getIconUrl(c) {
+    if (isHero(c)) return c.iconUrls?.heroMedium || c.iconUrls?.medium || c.iconUrls?.small || "";
+    if (isEvo(c)) return c.iconUrls?.evolutionMedium || c.iconUrls?.medium || c.iconUrls?.small || "";
+    return c.iconUrls?.medium || c.iconUrls?.small || "";
+  }
+  function getName(c) {
+    const ru = window.CARD_RU || {};
+    return ru[c.name] || c.name || ("Карта " + c.id);
+  }
+  function getLevel(c) {
+    return c.level ?? c.maxLevel ?? 0;
   }
 
-  function renderCollection(){
-    const grid = document.getElementById("col-grid");
-    if (!grid) return;
+  function loadImg(url) {
+    if (!url) return Promise.resolve(null);
+    if (imgCache.has(url)) return imgCache.get(url);
+    const p = new Promise(resolve => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = url;
+    });
+    imgCache.set(url, p);
+    return p;
+  }
 
-    const ru = window.CARD_RU || {};
-    const filter = document.querySelector("#col-filters button.active")?.dataset.filter || "all";
+  function wrapText(c, text, x, y, maxWidth, lineHeight, maxLines) {
+    const words = String(text).split(/\s+/);
+    let line = "";
+    const lines = [];
+    for (const w of words) {
+      const test = line ? line + " " + w : w;
+      if (c.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = w;
+        if (lines.length === maxLines - 1) break;
+      } else {
+        line = test;
+      }
+    }
+    if (line && lines.length < maxLines) lines.push(line);
+    lines.forEach((ln, i) => c.fillText(ln, x, y + i * lineHeight));
+    return lines.length;
+  }
 
-    let list = cachedCards.slice();
-    if (filter === "evo") list = list.filter(isEvoCard);
-    if (filter === "hero") list = list.filter(isHeroCard);
+  function drawBackground(w, h) {
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, "#0b0e14");
+    g.addColorStop(0.5, "#111827");
+    g.addColorStop(1, "#0b0e14");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
 
-    list.sort((a, b) => (b.level || 0) - (a.level || 0));
+    const rg = ctx.createRadialGradient(w*0.2, h*0.1, 0, w*0.2, h*0.1, w*0.8);
+    rg.addColorStop(0, "rgba(138,79,255,0.14)");
+    rg.addColorStop(1, "rgba(138,79,255,0)");
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, w, h);
 
-    const totalEl = document.getElementById("collection-total");
-    if (totalEl) totalEl.textContent = cachedCards.length + " карт";
+    const rg2 = ctx.createRadialGradient(w*0.85, h*0.85, 0, w*0.85, h*0.85, w*0.7);
+    rg2.addColorStop(0, "rgba(255,176,46,0.08)");
+    rg2.addColorStop(1, "rgba(255,176,46,0)");
+    ctx.fillStyle = rg2;
+    ctx.fillRect(0, 0, w, h);
+  }
 
-    if (!cachedCards.length) {
-      grid.innerHTML = '<p class="muted">Нет данных о картах. Обнови профиль.</p>';
+  function rarityRank(c) {
+    const map = { champion: 5, legendary: 4, epic: 3, rare: 2, common: 1 };
+    return map[(c.rarity || "").toLowerCase()] || 0;
+  }
+
+  function sortCards(list) {
+    const arr = list.slice();
+    if (currentSort === "level") {
+      arr.sort((a,b) => getLevel(b) - getLevel(a) || getName(a).localeCompare(getName(b), "ru"));
+    } else if (currentSort === "name") {
+      arr.sort((a,b) => getName(a).localeCompare(getName(b), "ru"));
+    } else {
+      arr.sort((a,b) => rarityRank(b) - rarityRank(a) || getLevel(b) - getLevel(a) || getName(a).localeCompare(getName(b), "ru"));
+    }
+    return arr;
+  }
+
+  async function renderCanvas() {
+    if (!allCards.length) {
+      statusEl.textContent = "Нет данных о картах.";
       return;
     }
 
-    grid.innerHTML = list.map(c => {
-      const hero = isHeroCard(c);
-      const evo = isEvoCard(c);
-      const iconUrl = (hero && c.iconUrls?.heroMedium)
-        || (evo && c.iconUrls?.evolutionMedium)
-        || c.iconUrls?.medium
-        || c.iconUrls?.small
-        || "";
-      const name = ru[c.name] || c.name || ("Карта " + c.id);
-      const lvl = c.level || 0;
-      const cls = hero ? "hero" : evo ? "evo" : "";
-      const badges = (hero ? '<span class="col-badge hero">ГЕРОЙ</span>' : '')
-        + (evo ? '<span class="col-badge evo">EVO</span>' : '');
+    let list = allCards.slice();
+    if (currentFilter === "evo") list = list.filter(isEvo);
+    if (currentFilter === "hero") list = list.filter(isHero);
+    list = sortCards(list);
 
-      return `<div class="col-tile ${cls}">
-        ${badges}
-        ${iconUrl ? `<img src="${iconUrl}" alt="${name}" loading="lazy">` : ""}
-        <div class="col-name">${name}</div>
-        <span class="col-lvl">ур. ${lvl}</span>
-      </div>`;
-    }).join("") || '<p class="muted">По этому фильтру карт нет.</p>';
+    const isCompact = currentFilter === "all";
+    const cols = isCompact ? 10 : 5;
+    const tileW = isCompact ? 94 : 188;
+    const tileH = isCompact ? 128 : 224;
+    const gap = isCompact ? 8 : 14;
+    const pad = 40;
+    const headerH = 230;
+    const footerH = 70;
+
+    const rows = Math.max(1, Math.ceil(list.length / cols));
+    const canvasW = pad * 2 + cols * tileW + (cols - 1) * gap;
+    const canvasH = headerH + rows * tileH + (rows - 1) * gap + pad + footerH;
+
+    canvas.width = canvasW;
+    canvas.height = canvasH;
+    drawBackground(canvasW, canvasH);
+
+    // Header
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#b6f36b";
+    roundRect(ctx, pad, 34, 52, 52, 14);
+    ctx.fill();
+    ctx.fillStyle = "#10131b";
+    ctx.font = "bold 34px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("♛", pad + 26, 62);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 34px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.fillText("crownlog", pad + 66, 54);
+
+    ctx.fillStyle = "#8e98aa";
+    ctx.font = "bold 13px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.fillText("КОЛЛЕКЦИЯ CLASH ROYALE", pad + 66, 82);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 30px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.fillText(player.name || "Игрок", pad, 132);
+
+    const tagText = (player.tag || "").startsWith("#") ? player.tag : (player.tag ? "#" + player.tag : "");
+    const trophiesText = player.trophies ? `🏆 ${Number(player.trophies).toLocaleString("ru-RU")}` : "";
+    const clanText = player.clan ? `⚔️ ${player.clan}` : "";
+    const subParts = [tagText, trophiesText, clanText].filter(Boolean).join("  ·  ");
+    ctx.fillStyle = "#a9b4c7";
+    ctx.font = "600 18px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.fillText(subParts, pad, 172);
+
+    const evoCount = allCards.filter(isEvo).length;
+    const heroCount = allCards.filter(isHero).length;
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#9aa4b5";
+    ctx.font = "600 16px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.fillText(`${allCards.length} карт  ·  ${evoCount} эво  ·  ${heroCount} героев`, canvasW - pad, 132);
+
+    const filterLabel = currentFilter === "all" ? "ВСЯ КОЛЛЕКЦИЯ" : currentFilter === "evo" ? "ОТКРЫТЫЕ ЭВОЛЮЦИИ" : "ОТКРЫТЫЕ ГЕРОИ";
+    ctx.fillStyle = currentFilter === "hero" ? "#ffb02e" : currentFilter === "evo" ? "#b18cff" : "#b6f36b";
+    ctx.font = "bold 13px 'Segoe UI', Roboto, Arial, sans-serif";
+    ctx.fillText(filterLabel, canvasW - pad, 172);
+    ctx.textAlign = "left";
+
+    statusEl.textContent = "Загружаем иконки карт…";
+    const images = await Promise.all(list.map(c => loadImg(getIconUrl(c))));
+
+    let idx = 0;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        if (idx >= list.length) break;
+        const card = list[idx];
+        const img = images[idx];
+        const hero = isHero(card);
+        const evo = isEvo(card);
+        const x = pad + c * (tileW + gap);
+        const y = headerH + r * (tileH + gap);
+
+        ctx.save();
+        if (hero) { ctx.shadowColor = "rgba(255,176,46,0.35)"; ctx.shadowBlur = 12; }
+        else if (evo) { ctx.shadowColor = "rgba(138,79,255,0.35)"; ctx.shadowBlur = 12; }
+        ctx.fillStyle = "#141a26";
+        roundRect(ctx, x, y, tileW, tileH, isCompact ? 12 : 18);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.lineWidth = hero || evo ? 2.5 : 1.5;
+        ctx.strokeStyle = hero ? "#ffb02e" : evo ? "#8a4fff" : "#263044";
+        roundRect(ctx, x, y, tileW, tileH, isCompact ? 12 : 18);
+        ctx.stroke();
+
+        const iconW = isCompact ? 50 : 96;
+        const iconH = isCompact ? 58 : 112;
+        const iconX = x + (tileW - iconW) / 2;
+        const iconY = y + (isCompact ? 10 : 18);
+        if (img) {
+          const ratio = Math.min(iconW / img.width, iconH / img.height);
+          const dw = img.width * ratio;
+          const dh = img.height * ratio;
+          ctx.drawImage(img, iconX + (iconW - dw)/2, iconY + (iconH - dh)/2, dw, dh);
+        } else {
+          ctx.fillStyle = "#2a3344";
+          roundRect(ctx, iconX, iconY, iconW, iconH, 10);
+          ctx.fill();
+        }
+
+        if (hero || evo) {
+          const badgeText = hero ? "ГЕРОЙ" : "EVO";
+          ctx.font = isCompact ? "bold 9px Arial" : "bold 14px Arial";
+          const tw = ctx.measureText(badgeText).width;
+          const bw = tw + (isCompact ? 8 : 14);
+          const bh = isCompact ? 15 : 24;
+          const bx = x + tileW - bw - (isCompact ? 4 : 8);
+          const by = y + (isCompact ? 4 : 8);
+          ctx.fillStyle = hero ? "#ffb02e" : "#8a4fff";
+          roundRect(ctx, bx, by, bw, bh, bh/2);
+          ctx.fill();
+          ctx.fillStyle = hero ? "#231a00" : "#ffffff";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(badgeText, bx + bw/2, by + bh/2 + 0.5);
+          ctx.textAlign = "left";
+        }
+
+        const name = getName(card);
+        ctx.fillStyle = "#e6ecf5";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        if (isCompact) {
+          let f = 11;
+          ctx.font = `bold ${f}px 'Segoe UI', Arial, sans-serif`;
+          while (ctx.measureText(name).width > tileW - 8 && f > 8) { f--; ctx.font = `bold ${f}px 'Segoe UI', Arial, sans-serif`; }
+          wrapText(ctx, name, x + tileW/2, y + 74, tileW - 8, 12, 2);
+        } else {
+          let f = 17;
+          ctx.font = `bold ${f}px 'Segoe UI', Arial, sans-serif`;
+          while (ctx.measureText(name).width > tileW - 16 && f > 11) { f--; ctx.font = `bold ${f}px 'Segoe UI', Arial, sans-serif`; }
+          wrapText(ctx, name, x + tileW/2, y + 140, tileW - 16, 20, 2);
+        }
+
+        const lvlText = `ур. ${getLevel(card)}`;
+        ctx.font = isCompact ? "bold 10px Arial" : "bold 14px Arial";
+        const lw = ctx.measureText(lvlText).width + (isCompact ? 12 : 18);
+        const lh = isCompact ? 18 : 26;
+        const lx = x + (tileW - lw)/2;
+        const ly = y + tileH - lh - (isCompact ? 6 : 10);
+        ctx.fillStyle = "#0b0e14";
+        roundRect(ctx, lx, ly, lw, lh, lh/2);
+        ctx.fill();
+        ctx.fillStyle = "#f2f5fa";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(lvlText, x + tileW/2, ly + lh/2 + 0.5);
+
+        idx++;
+      }
+    }
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#6f7a8c";
+    ctx.font = "600 15px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText("crownlog.ru  ·  @crownlog_cr  ·  Clash Royale Tracker", canvasW/2, canvasH - 38);
+
+    statusEl.textContent = `Готово: ${list.length} карт. Жми «Поделиться фото» или «Скачать PNG».`;
   }
 
-  async function loadCards() {
-    // 1) пробуем взять из глобального state, если он вдруг доступен
-    try {
-      const st = (typeof state !== "undefined" ? state : window.state);
-      const localCards = st?.profile?.cards || st?.profile?.collection;
-      if (Array.isArray(localCards) && localCards.length) {
-        cachedCards = localCards;
-        renderCollection();
-        return;
-      }
-    } catch (e) {}
-
-    // 2) надёжно тянем напрямую profile.json
+  async function loadData() {
+    statusEl.textContent = "Загружаем профиль…";
     try {
       const res = await fetch(`data/profile.json?v=${Date.now()}`, { cache: "no-store" });
       if (res.ok) {
         const snap = await res.json();
-        const cards = snap.player?.cards || snap.cards || snap.collection || [];
+        const p = snap.player || snap;
+        const cards = p.cards || p.collection || [];
         if (Array.isArray(cards) && cards.length) {
-          cachedCards = cards;
-          renderCollection();
+          allCards = cards;
+          player = {
+            name: p.name || "Игрок",
+            tag: p.tag || "",
+            trophies: p.trophies || 0,
+            clan: p.clan?.name || p.clan || ""
+          };
+          totalEl.textContent = allCards.length + " карт";
+          await renderCanvas();
           return;
         }
       }
     } catch (e) {}
-
-    renderCollection();
+    statusEl.textContent = "Не удалось загрузить data/profile.json";
   }
 
   document.getElementById("col-filters")?.addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-filter]");
     if (!btn) return;
+    currentFilter = btn.dataset.filter;
     document.querySelectorAll("#col-filters button").forEach(b => b.classList.toggle("active", b === btn));
-    renderCollection();
+    renderCanvas();
   });
 
-  window.addEventListener("crownlog:data", () => setTimeout(loadCards, 300));
-  window.addEventListener("load", () => setTimeout(loadCards, 300));
-  setTimeout(loadCards, 800);
+  document.getElementById("col-sort")?.addEventListener("change", (e) => {
+    currentSort = e.target.value;
+    renderCanvas();
+  });
+
+  function downloadBlob(blob) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "crownlog-collection.png";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
+
+  async function getPngBlob() {
+    return new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+  }
+
+  document.getElementById("col-download-btn")?.addEventListener("click", async () => {
+    try {
+      const blob = await getPngBlob();
+      if (!blob) throw new Error("Пустой PNG");
+      downloadBlob(blob);
+      statusEl.textContent = "PNG сохранён.";
+    } catch (e) {
+      statusEl.textContent = "Не удалось сохранить PNG: " + e.message;
+    }
+  });
+
+  document.getElementById("col-share-btn")?.addEventListener("click", async () => {
+    try {
+      const blob = await getPngBlob();
+      if (!blob) throw new Error("Пустой PNG");
+      const file = new File([blob], `crownlog-collection-${Date.now()}.png`, { type: "image/png" });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+        await navigator.share({
+          files: [file],
+          title: "Моя коллекция Clash Royale — Crownlog",
+          text: "Моя коллекция карт в Clash Royale"
+        });
+        statusEl.textContent = "Отправлено!";
+      } else {
+        downloadBlob(blob);
+        statusEl.textContent = "Шаринг недоступен — PNG скачан.";
+      }
+    } catch (e) {
+      if (e.name !== "AbortError") statusEl.textContent = "Ошибка шаринга: " + e.message;
+    }
+  });
+
+  loadData();
 })();
-  </script>
+                                                            </script>
 <body>
   <a class="skip-link" href="#main">К статистике</a>
   <header class="topbar">
