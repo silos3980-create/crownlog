@@ -433,3 +433,332 @@ details.arsenal-panel[open] > summary.arsenal-toggle .arsenal-arrow {
     // 1) window.state
     const st = window.state;
     const candidates = [
+            st?.battles,
+      st?.profile?.battles,
+      st?.battleLog,
+      st?.data?.battles,
+      st?.player?.battles,
+    ].filter(Array.isArray);
+    if (candidates.length) return candidates.sort((a, b) => b.length - a.length)[0];
+
+    // 2) localStorage: ищем массив объектов с battleTime/opponent
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        const raw = localStorage.getItem(k);
+        if (!raw || raw.length < 50) continue;
+        if (!raw.includes("battleTime") && !raw.includes("opponent")) continue;
+        const parsed = JSON.parse(raw);
+        const arr = Array.isArray(parsed) ? parsed
+          : Array.isArray(parsed?.battles) ? parsed.battles
+          : Array.isArray(parsed?.data) ? parsed.data
+          : null;
+        if (arr && arr.length && (arr[0].battleTime || arr[0].opponent)) return arr;
+      }
+    } catch (e) {}
+
+    // 3) IndexedDB (если есть)
+    try {
+      if (indexedDB.databases) {
+        const dbs = await indexedDB.databases();
+        for (const info of dbs) {
+          const db = await new Promise((res, rej) => {
+            const r = indexedDB.open(info.name);
+            r.onsuccess = () => res(r.result);
+            r.onerror = () => rej(r.error);
+          });
+          for (const storeName of Array.from(db.objectStoreNames)) {
+            const tx = db.transaction(storeName, "readonly");
+            const store = tx.objectStore(storeName);
+            const all = await new Promise((res) => {
+              const req = store.getAll();
+              req.onsuccess = () => res(req.result || []);
+              req.onerror = () => res([]);
+            });
+            const arr = all.find((x) => Array.isArray(x) && x.length && (x[0].battleTime || x[0].opponent));
+            if (arr) return arr;
+            const nested = all.find((x) => x && Array.isArray(x.battles) && x.battles.length);
+            if (nested) return nested.battles;
+          }
+        }
+      }
+    } catch (e) {}
+
+    return [];
+  }
+
+  function render() {
+    findBattles().then((battles) => {
+      const countEl = document.getElementById("opp-count");
+      const lastEl = document.getElementById("opp-last");
+      const freqEl = document.getElementById("opp-frequent");
+      const contraEl = document.getElementById("opp-contra");
+      const lossEl = document.getElementById("opp-losses");
+      if (!lastEl) return;
+
+      if (!battles || !battles.length) {
+        countEl.textContent = "0 боёв";
+        lastEl.innerHTML = `<div class="opp-empty">Бои не найдены. Если они лежат в другом месте — скажи ключ localStorage, поправим одну строчку.</div>`;
+        freqEl.innerHTML = "";
+        contraEl.innerHTML = "";
+        lossEl.innerHTML = "";
+        return;
+      }
+
+      // нормализуем
+      const rows = battles.map((b) => {
+        const me = getSide(b, "team");
+        const op = getSide(b, "opponent");
+        return {
+          raw: b,
+          time: parseBattleTime(b.battleTime),
+          mode: b.gameMode || b.type || "",
+          myCrowns: me?.crowns ?? 0,
+          opCrowns: op?.crowns ?? 0,
+          opName: op?.name || "Без имени",
+          opTag: op?.tag || "",
+          opTrophies: op?.startingTrophies ?? op?.trophies ?? "",
+          opDeck: cardsOf(op),
+          win: isWin(b),
+        };
+      }).sort((a, b) => b.time - a.time);
+
+      countEl.textContent = `${rows.length} боёв`;
+
+      // 1) последние уникальные противники
+      const seen = new Set();
+      const lastUnique = [];
+      for (const r of rows) {
+        const key = r.opTag || r.opName;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        lastUnique.push(r);
+        if (lastUnique.length >= 20) break;
+      }
+
+      lastEl.innerHTML = lastUnique.map((r) => {
+        const cls = r.win === true ? "win" : r.win === false ? "loss" : "";
+        const date = r.time ? new Date(r.time).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+        return `<div class="opp-row ${cls}">
+          <div class="opp-main">
+            <div class="opp-name">${r.opName} <span class="opp-sub">${r.opTag}</span></div>
+            <div class="opp-sub">${date} · ${r.mode}${r.opTrophies ? ` · 🏆 ${r.opTrophies}` : ""}</div>
+            <div class="opp-deck">${deckHtml(r.opDeck)}</div>
+          </div>
+          <div class="opp-score">${r.myCrowns}:${r.opCrowns}</div>
+        </div>`;
+      }).join("") || `<div class="opp-empty">Пока нет данных.</div>`;
+
+      // 2) частые противники
+      const byOpp = new Map();
+      for (const r of rows) {
+        const key = r.opTag || r.opName;
+        if (!byOpp.has(key)) byOpp.set(key, { name: r.opName, tag: r.opTag, games: 0, wins: 0, losses: 0 });
+        const o = byOpp.get(key);
+        o.games++;
+        if (r.win === true) o.wins++;
+        else if (r.win === false) o.losses++;
+      }
+      const frequent = [...byOpp.values()].sort((a, b) => b.games - a.games).slice(0, 15);
+      freqEl.innerHTML = frequent.map((o) => {
+        const wr = o.games ? Math.round((o.wins / o.games) * 100) : 0;
+        return `<div class="opp-row">
+          <div class="opp-main">
+            <div class="opp-name">${o.name} <span class="opp-sub">${o.tag}</span></div>
+            <div class="opp-sub">Встреч: ${o.games} · Побед: ${o.wins} · Поражений: ${o.losses} · Винрейт: ${wr}%</div>
+          </div>
+        </div>`;
+      }).join("") || `<div class="opp-empty">Нет частых встреч.</div>`;
+
+      // 3) карты-контры: для каждой карты соперника считаем, как часто ты проигрывал, когда она была в колоде
+      const cardStats = new Map();
+      for (const r of rows) {
+        const seenCards = new Set();
+        for (const c of r.opDeck) {
+          const name = cardName(c);
+          if (seenCards.has(name)) continue;
+          seenCards.add(name);
+          if (!cardStats.has(name)) cardStats.set(name, { name, games: 0, losses: 0 });
+          const s = cardStats.get(name);
+          s.games++;
+          if (r.win === false) s.losses++;
+        }
+      }
+      const contras = [...cardStats.values()]
+        .filter((s) => s.games >= 3)
+        .map((s) => ({ ...s, lossRate: Math.round((s.losses / s.games) * 100) }))
+        .sort((a, b) => b.lossRate - a.lossRate || b.games - a.games)
+        .slice(0, 15);
+
+      contraEl.innerHTML = contras.map((s) => {
+        const ru = CARD_RU[s.name] || s.name;
+        return `<div class="opp-card-stat">
+          <span>${ru}</span>
+          <span>${s.losses}/${s.games} поражений · ${s.lossRate}%</span>
+          <div class="opp-bar" style="flex:0 0 80px;"><i style="width:${s.lossRate}%"></i></div>
+        </div>`;
+      }).join("") || `<div class="opp-empty">Пока мало данных для анализа контров.</div>`;
+
+      // 4) последние поражения
+      const losses = rows.filter((r) => r.win === false).slice(0, 15);
+      lossEl.innerHTML = losses.map((r) => {
+        const date = r.time ? new Date(r.time).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+        return `<div class="opp-row loss">
+          <div class="opp-main">
+            <div class="opp-name">${r.opName} <span class="opp-sub">${r.opTag}</span></div>
+            <div class="opp-sub">${date} · ${r.mode}</div>
+            <div class="opp-deck">${deckHtml(r.opDeck)}</div>
+          </div>
+          <div class="opp-score">${r.myCrowns}:${r.opCrowns}</div>
+        </div>`;
+      }).join("") || `<div class="opp-empty">Поражений нет — красава.</div>`;
+    });
+  }
+
+  // пробуем рендерить сразу и после события загрузки данных
+  setTimeout(render, 800);
+  window.addEventListener("crownlog:data", () => setTimeout(render, 300));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
+})();
+                                                  </script>
+    <aside class="footnote"><span aria-hidden="true">ⓘ</span> Винрейт = победы / все игры, включая ничьи. В статистике — матчи 1×1 с колодой из 8 карт. <span id="excluded-note"></span></aside>
+    <footer><span class="brand-footer">crownlog<span>.</span></span><span>Меньше догадок. Больше побед.</span><span>Неофициальный фан-проект · не связан с Supercell</span></footer>
+      <!-- Соцсети и бот -->
+<style>
+  .crown-socials {
+    margin: 24px auto 12px;
+    padding: 14px 16px;
+    max-width: 960px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .crown-socials a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: #1c1c1e;
+    border: 1px solid #2c2c2e;
+    color: #f2f2f7;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .crown-socials a:hover {
+    background: #2c2c2e;
+    border-color: #4da3ff;
+    transform: translateY(-1px);
+  }
+  .crown-socials svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+  }
+</style>
+
+<div class="crown-socials">
+  <!-- Личный Telegram -->
+  <a href="https://t.me/curuwu" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 15.47l-.4 5.03c.57 0 .82-.25 1.12-.54l2.69-2.56 5.57 4.07c1.02.56 1.76.27 2.02-.95l3.67-17.1c.33-1.53-.55-2.13-1.55-1.75L1.7 9.1c-1.47.57-1.45 1.39-.25 1.76l5.34 1.67 12.4-7.82c.59-.36 1.12-.16.68.2L9.04 15.47z"/></svg>
+    Автор в Telegram
+  </a>
+
+  <!-- GitHub -->
+  <a href="https://github.com/silos3980-create" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.72-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.21-1.49 3.18-1.18 3.18-1.18.62 1.59.23 2.77.11 3.06.73.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.27 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+    GitHub
+  </a>
+
+  <!-- Бот Crownlog -->
+  <a href="https://t.me/crownlog_bot" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a2 2 0 0 1 2 2v1h3a3 3 0 0 1 3 3v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a3 3 0 0 1 3-3h3V4a2 2 0 0 1 2-2zm-3 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM8 16.5c1 1 2.5 1.5 4 1.5s3-.5 4-1.5"/></svg>
+    Бот в Telegram
+  </a>
+
+  <!-- Telegram-канал -->
+  <a href="https://t.me/crownlog_cr" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 6v2h10v-2H7zm0 4v2h7v-2H7z"/></svg>
+    Канал Clash Royale
+  </a>
+</div>
+  </main>
+  <dialog id="deck-dialog" aria-labelledby="detail-title">
+    <div class="dialog-heading"><div><p class="eyebrow" id="detail-mode">ДЕТАЛИ КОЛОДЫ</p><h2 id="detail-title">Боевой журнал</h2></div><button type="button" class="close-button" id="close-dialog" aria-label="Закрыть">×</button></div>
+    <div id="detail-cards" class="detail-cards"></div><div id="detail-summary" class="detail-summary"></div>
+    <div class="detail-columns"><section><h3>Последние матчи</h3><div id="matches"></div><button class="button" id="more-matches" type="button" hidden>Показать ещё</button></section><section><h3>Против карт соперника</h3><p class="muted small">Одна встреча на карту за матч. Маленькая выборка не показывает силу карты.</p><div id="matchups"></div></section></div>
+  </dialog>
+  <noscript><p class="noscript">Для отображения статистики включи JavaScript.</p></noscript>
+    <script>
+    (() => {
+      let lastClanTag = "";
+
+      function getWorkerUrl() {
+        try {
+          const saved = JSON.parse(localStorage.getItem("crownlog.v2.worker"));
+          if (saved) return saved;
+        } catch {}
+        return window.CROWNLOG_CONFIG?.workerUrl || "";
+      }
+
+      async function loadClan() {
+        const clanTag = window.state?.profile?.clan?.tag;
+        const section = document.getElementById("clan-section");
+        if (!section) return;
+
+        if (!clanTag) {
+          lastClanTag = "";
+          section.style.display = "none";
+          return;
+        }
+
+        const worker = getWorkerUrl();
+        if (!worker || clanTag === lastClanTag) return;
+        lastClanTag = clanTag;
+
+        try {
+          const res = await fetch(`${worker.replace(/\/$/, "")}/api/clan?tag=${encodeURIComponent(clanTag)}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const c = data.clan;
+          const rr = data.riverRace;
+
+          document.getElementById("clan-tag-eyebrow").textContent = `${c.tag} · ${c.members}/50 участников`;
+          document.getElementById("clan-title").textContent = c.name;
+          document.getElementById("clan-war-trophies").textContent = `${c.clanWarTrophies} 🏆 КВ`;
+
+          const myClan = rr?.clans?.find((item) => item.tag === c.tag) || rr?.clan;
+          const day = rr ? `Боевой день ${(rr.periodIndex || 0) + 1}` : "Речная гонка неактивна";
+          const fame = myClan ? ` · Слава клана: ${myClan.fame.toLocaleString("ru-RU")}` : "";
+          const donations = ` · Донаты/нед: ${c.donationsPerWeek.toLocaleString("ru-RU")}`;
+          document.getElementById("clan-subtitle").textContent = `${day}${fame}${donations}`;
+
+          const participants = (rr?.clan?.participants || [])
+            .slice()
+            .sort((a, b) => (b.fame || 0) - (a.fame || 0));
+
+          const tbody = document.getElementById("clan-rows");
+          tbody.innerHTML = "";
+          for (const p of participants) {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `<td>${p.name}</td><td>${(p.fame || 0).toLocaleString("ru-RU")}</td><td>${p.decksUsedToday || 0}/4</td>`;
+            tbody.append(tr);
+          }
+
+          section.style.display = "";
+        } catch {
+          lastClanTag = "";
+          section.style.display = "none";
+        }
+      }
+
+      window.addEventListener("crownlog:data", loadClan);
+      if (window.state?.profile?.clan?.tag) loadClan();
+    })();
+  </script>
+</body>
+</html>
