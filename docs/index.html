@@ -17,37 +17,73 @@
 </head>
   <script>
 (function(){
+  function getProfile() {
+    try {
+      if (typeof state !== "undefined" && state) {
+        return state.profile || state.stats?.player || null;
+      }
+    } catch (e) {}
+    return window.state?.profile || null;
+  }
+
+  function getCards() {
+    const p = getProfile();
+    return p?.cards || p?.collection || [];
+  }
+
+  function isHeroCard(c) {
+    const evo = Number(c.evolutionLevel || 0);
+    return (evo >= 2 && !!c.iconUrls?.heroMedium) || Number(c.heroLevel || 0) > 0;
+  }
+
+  function isEvoCard(c) {
+    const evo = Number(c.evolutionLevel || 0);
+    return !isHeroCard(c) && (evo >= 1 || !!c.iconUrls?.evolutionMedium);
+  }
+
   function renderCollection(){
     const grid = document.getElementById("col-grid");
     if (!grid) return;
-    const cards = window.state?.profile?.cards || [];
+
+    const cards = getCards();
     const ru = window.CARD_RU || {};
     const filter = document.querySelector("#col-filters button.active")?.dataset.filter || "all";
 
     let list = cards.slice();
-    if (filter === "evo") list = list.filter(c => (c.evolutionLevel || 0) > 0);
-    if (filter === "hero") list = list.filter(c => (c.heroLevel || 0) > 0);
+    if (filter === "evo") list = list.filter(isEvoCard);
+    if (filter === "hero") list = list.filter(isHeroCard);
 
-    document.getElementById("collection-total").textContent = cards.length + " карт";
+    list.sort((a, b) => (b.level || 0) - (a.level || 0));
+
+    const totalEl = document.getElementById("collection-total");
+    if (totalEl) totalEl.textContent = cards.length + " карт";
+
+    if (!cards.length) {
+      grid.innerHTML = '<p class="muted">Нет данных о картах. Обнови профиль.</p>';
+      return;
+    }
 
     grid.innerHTML = list.map(c => {
-      const isEvo = (c.evolutionLevel || 0) > 0;
-      const isHero = (c.heroLevel || 0) > 0;
-      const iconUrl = (isHero && c.iconUrls?.heroMedium)
-        || (isEvo && c.iconUrls?.evolutionMedium)
-        || c.iconUrls?.medium || "";
+      const hero = isHeroCard(c);
+      const evo = isEvoCard(c);
+      const iconUrl = (hero && c.iconUrls?.heroMedium)
+        || (evo && c.iconUrls?.evolutionMedium)
+        || c.iconUrls?.medium
+        || c.iconUrls?.small
+        || "";
       const name = ru[c.name] || c.name || ("Карта " + c.id);
       const lvl = c.level || 0;
-      const cls = isHero ? "hero" : isEvo ? "evo" : "";
-      const badges = (isHero ? '<span class="col-badge hero">ГЕРОЙ</span>' : '')
-        + (isEvo && !isHero ? '<span class="col-badge evo">EVO</span>' : '');
+      const cls = hero ? "hero" : evo ? "evo" : "";
+      const badges = (hero ? '<span class="col-badge hero">ГЕРОЙ</span>' : '')
+        + (evo ? '<span class="col-badge evo">EVO</span>' : '');
+
       return `<div class="col-tile ${cls}">
         ${badges}
         ${iconUrl ? `<img src="${iconUrl}" alt="${name}" loading="lazy">` : ""}
         <div class="col-name">${name}</div>
         <span class="col-lvl">ур. ${lvl}</span>
       </div>`;
-    }).join("") || '<p class="muted">Нет данных о коллекции. Загрузи профиль.</p>';
+    }).join("") || '<p class="muted">По этому фильтру карт нет.</p>';
   }
 
   document.getElementById("col-filters")?.addEventListener("click", (e) => {
@@ -57,8 +93,9 @@
     renderCollection();
   });
 
-  renderCollection();
-  window.addEventListener("crownlog:data", () => setTimeout(renderCollection, 400));
+  window.addEventListener("crownlog:data", () => setTimeout(renderCollection, 300));
+  window.addEventListener("load", () => setTimeout(renderCollection, 600));
+  setTimeout(renderCollection, 1200);
 })();
   </script>
 <body>
