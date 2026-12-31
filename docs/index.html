@@ -17,19 +17,7 @@
 </head>
   <script>
 (function(){
-  function getProfile() {
-    try {
-      if (typeof state !== "undefined" && state) {
-        return state.profile || state.stats?.player || null;
-      }
-    } catch (e) {}
-    return window.state?.profile || null;
-  }
-
-  function getCards() {
-    const p = getProfile();
-    return p?.cards || p?.collection || [];
-  }
+  let cachedCards = [];
 
   function isHeroCard(c) {
     const evo = Number(c.evolutionLevel || 0);
@@ -45,20 +33,19 @@
     const grid = document.getElementById("col-grid");
     if (!grid) return;
 
-    const cards = getCards();
     const ru = window.CARD_RU || {};
     const filter = document.querySelector("#col-filters button.active")?.dataset.filter || "all";
 
-    let list = cards.slice();
+    let list = cachedCards.slice();
     if (filter === "evo") list = list.filter(isEvoCard);
     if (filter === "hero") list = list.filter(isHeroCard);
 
     list.sort((a, b) => (b.level || 0) - (a.level || 0));
 
     const totalEl = document.getElementById("collection-total");
-    if (totalEl) totalEl.textContent = cards.length + " карт";
+    if (totalEl) totalEl.textContent = cachedCards.length + " карт";
 
-    if (!cards.length) {
+    if (!cachedCards.length) {
       grid.innerHTML = '<p class="muted">Нет данных о картах. Обнови профиль.</p>';
       return;
     }
@@ -86,6 +73,35 @@
     }).join("") || '<p class="muted">По этому фильтру карт нет.</p>';
   }
 
+  async function loadCards() {
+    // 1) пробуем взять из глобального state, если он вдруг доступен
+    try {
+      const st = (typeof state !== "undefined" ? state : window.state);
+      const localCards = st?.profile?.cards || st?.profile?.collection;
+      if (Array.isArray(localCards) && localCards.length) {
+        cachedCards = localCards;
+        renderCollection();
+        return;
+      }
+    } catch (e) {}
+
+    // 2) надёжно тянем напрямую profile.json
+    try {
+      const res = await fetch(`data/profile.json?v=${Date.now()}`, { cache: "no-store" });
+      if (res.ok) {
+        const snap = await res.json();
+        const cards = snap.player?.cards || snap.cards || snap.collection || [];
+        if (Array.isArray(cards) && cards.length) {
+          cachedCards = cards;
+          renderCollection();
+          return;
+        }
+      }
+    } catch (e) {}
+
+    renderCollection();
+  }
+
   document.getElementById("col-filters")?.addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-filter]");
     if (!btn) return;
@@ -93,9 +109,9 @@
     renderCollection();
   });
 
-  window.addEventListener("crownlog:data", () => setTimeout(renderCollection, 300));
-  window.addEventListener("load", () => setTimeout(renderCollection, 600));
-  setTimeout(renderCollection, 1200);
+  window.addEventListener("crownlog:data", () => setTimeout(loadCards, 300));
+  window.addEventListener("load", () => setTimeout(loadCards, 300));
+  setTimeout(loadCards, 800);
 })();
   </script>
 <body>
