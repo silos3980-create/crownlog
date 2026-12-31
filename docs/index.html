@@ -148,7 +148,7 @@ details.arsenal-panel[open] > summary.arsenal-toggle .arsenal-arrow {
        <section class="panel" aria-labelledby="meta-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">ТОП-200 PATH OF LEGENDS</p>
+          <p class="eyebrow">ТОП-200 Рынкед</p>
           <h2 id="meta-title">Глобальная мета</h2>
         </div>
         <span class="count" id="meta-count">0 колод</span>
@@ -512,7 +512,7 @@ details.arsenal-panel[open] > summary.arsenal-toggle .arsenal-arrow {
         return {
           raw: b,
           time: parseBattleTime(b.battleTime),
-          mode: b.gameMode || b.type || "",
+          mode: (b.gameMode && typeof b.gameMode === "object" ? (b.gameMode.name || b.gameMode.id || "") : b.gameMode) || (b.type && typeof b.type === "object" ? (b.type.name || b.type.id || "") : b.type) || "",
           myCrowns: me?.crowns ?? 0,
           opCrowns: op?.crowns ?? 0,
           opName: op?.name || "Без имени",
