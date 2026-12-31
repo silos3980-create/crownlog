@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T04:05:24Z",
+  "updatedAt": "2026-12-31T16:36:49Z",
   "player": {
     "tag": "#2098L9UP0C",
     "name": "lost in prime?",
     "clan": "Актив СНГ |||",
-    "startingTrophies": 14714
+    "startingTrophies": 14837
   },
-  "archivedBattles": 328,
-  "excludedBattles": 26,
+  "archivedBattles": 352,
+  "excludedBattles": 27,
   "summary": {
-    "games": 302,
-    "wins": 153,
-    "losses": 149,
+    "games": 325,
+    "wins": 168,
+    "losses": 157,
     "draws": 0,
-    "crowns": 263,
-    "winRate": 50.66,
-    "averageCrowns": 0.87
+    "crowns": 288,
+    "winRate": 51.69,
+    "averageCrowns": 0.89
   },
   "modes": {
     "Ladder": {
@@ -38,22 +38,22 @@
       "averageCrowns": 0.73
     },
     "Challenges": {
-      "games": 187,
-      "wins": 99,
-      "losses": 88,
+      "games": 208,
+      "wins": 112,
+      "losses": 96,
       "draws": 0,
-      "crowns": 175,
-      "winRate": 52.94,
-      "averageCrowns": 0.94
+      "crowns": 197,
+      "winRate": 53.85,
+      "averageCrowns": 0.95
     },
     "Other": {
-      "games": 21,
-      "wins": 13,
+      "games": 23,
+      "wins": 15,
       "losses": 8,
       "draws": 0,
-      "crowns": 19,
-      "winRate": 61.9,
-      "averageCrowns": 0.9
+      "crowns": 22,
+      "winRate": 65.22,
+      "averageCrowns": 0.96
     }
   },
   "decks": [
@@ -612,6 +612,142 @@
       }
     },
     {
+      "id": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "cards": [
+        {
+          "id": 26000036,
+          "name": "Battle Ram",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/dyc50V2cplKi4H7pq1B3I36pl_sEH5DQrNHboS_dbbM.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/dyc50V2cplKi4H7pq1B3I36pl_sEH5DQrNHboS_dbbM.png"
+          },
+          "elixirCost": 4,
+          "evolutionLevel": 1,
+          "rarity": "rare"
+        },
+        {
+          "id": 26000046,
+          "name": "Bandit",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/QWDdXMKJNpv0go-HYaWQWP6p8uIOHjqn-zX7G0p3DyM.png"
+          },
+          "elixirCost": 3,
+          "rarity": "legendary"
+        },
+        {
+          "id": 26000050,
+          "name": "Royal Ghost",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/3En2cz0ISQAaMTHY3hj3rTveFN2kJYq-H4VxvdJNvCM.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/3En2cz0ISQAaMTHY3hj3rTveFN2kJYq-H4VxvdJNvCM.png"
+          },
+          "elixirCost": 3,
+          "evolutionLevel": 1,
+          "rarity": "legendary"
+        },
+        {
+          "id": 26000083,
+          "name": "Mother Witch",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/fO-Xah8XZkYKaSK9SCp3wnzwxtvIhun9NVY-zzte1Ng.png"
+          },
+          "elixirCost": 4,
+          "rarity": "legendary"
+        },
+        {
+          "id": 26000095,
+          "name": "Goblin Demolisher",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/KVVOgdn40xasFLYuQv8Go_U_LCV7wSG9q9eE1H7f3Qk.png"
+          },
+          "elixirCost": 4,
+          "rarity": "rare"
+        },
+        {
+          "id": 26000106,
+          "name": "Ronin",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/X0dTFs7OGUavreDEzOtYd_YNZ8Zly6qgAE-dd-bNfWU.png"
+          },
+          "elixirCost": 5,
+          "rarity": "legendary"
+        },
+        {
+          "id": 26000108,
+          "name": "Barbarian King",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/y_9ptoQP31ba01_EDFvXb7k9OotwUAhZRAkMbj2zmHk.png"
+          },
+          "elixirCost": 7,
+          "rarity": "champion"
+        },
+        {
+          "id": 28000015,
+          "name": "Barbarian Barrel",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/Gb0G1yNy0i5cIGUHin8uoFWxqntNtRPhY_jeMXg7HnA.png",
+            "heroMedium": "https://api-assets.clashroyale.com/cardheroes/300/Gb0G1yNy0i5cIGUHin8uoFWxqntNtRPhY_jeMXg7HnA.png"
+          },
+          "elixirCost": 2,
+          "rarity": "epic"
+        }
+      ],
+      "supportCard": {
+        "id": 159000000,
+        "name": "Tower Princess",
+        "iconUrls": {
+          "medium": "https://api-assets.clashroyale.com/cards/300/Nzo5Gjbh7NG6O3Hyu7ev54Pu5zK7vDMR2fbpGdVsS64.png"
+        },
+        "rarity": "common"
+      },
+      "lastPlayed": "20261231T153529.803Z",
+      "games": 23,
+      "wins": 15,
+      "losses": 8,
+      "draws": 0,
+      "crowns": 25,
+      "winRate": 65.22,
+      "averageCrowns": 1.09,
+      "modes": {
+        "Ladder": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "crowns": 0,
+          "winRate": 0,
+          "averageCrowns": 0
+        },
+        "Path of Legends": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "crowns": 0,
+          "winRate": 0,
+          "averageCrowns": 0
+        },
+        "Challenges": {
+          "games": 23,
+          "wins": 15,
+          "losses": 8,
+          "draws": 0,
+          "crowns": 25,
+          "winRate": 65.22,
+          "averageCrowns": 1.09
+        },
+        "Other": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "crowns": 0,
+          "winRate": 0,
+          "averageCrowns": 0
+        }
+      }
+    },
+    {
       "id": "26000010-26000011-26000023-27000006-28000003-28000009-28000011-28000012",
       "cards": [
         {
@@ -838,14 +974,14 @@
         }
       ],
       "supportCard": null,
-      "lastPlayed": "20261227T113804.899Z",
-      "games": 14,
-      "wins": 10,
+      "lastPlayed": "20261231T111118.030Z",
+      "games": 15,
+      "wins": 11,
       "losses": 4,
       "draws": 0,
-      "crowns": 15,
-      "winRate": 71.43,
-      "averageCrowns": 1.07,
+      "crowns": 17,
+      "winRate": 73.33,
+      "averageCrowns": 1.13,
       "modes": {
         "Ladder": {
           "games": 0,
@@ -875,13 +1011,13 @@
           "averageCrowns": 0
         },
         "Other": {
-          "games": 14,
-          "wins": 10,
+          "games": 15,
+          "wins": 11,
           "losses": 4,
           "draws": 0,
-          "crowns": 15,
-          "winRate": 71.43,
-          "averageCrowns": 1.07
+          "crowns": 17,
+          "winRate": 73.33,
+          "averageCrowns": 1.13
         }
       }
     },
@@ -1529,12 +1665,12 @@
         }
       ],
       "supportCard": null,
-      "lastPlayed": "20261224T125720.308Z",
-      "games": 3,
-      "wins": 3,
+      "lastPlayed": "20261231T110604.518Z",
+      "games": 4,
+      "wins": 4,
       "losses": 0,
       "draws": 0,
-      "crowns": 3,
+      "crowns": 4,
       "winRate": 100.0,
       "averageCrowns": 1.0,
       "modes": {
@@ -1566,11 +1702,11 @@
           "averageCrowns": 0
         },
         "Other": {
-          "games": 3,
-          "wins": 3,
+          "games": 4,
+          "wins": 4,
           "losses": 0,
           "draws": 0,
-          "crowns": 3,
+          "crowns": 4,
           "winRate": 100.0,
           "averageCrowns": 1.0
         }
@@ -2672,142 +2808,6 @@
           "crowns": 4,
           "winRate": 50.0,
           "averageCrowns": 2.0
-        },
-        "Other": {
-          "games": 0,
-          "wins": 0,
-          "losses": 0,
-          "draws": 0,
-          "crowns": 0,
-          "winRate": 0,
-          "averageCrowns": 0
-        }
-      }
-    },
-    {
-      "id": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
-      "cards": [
-        {
-          "id": 26000036,
-          "name": "Battle Ram",
-          "iconUrls": {
-            "medium": "https://api-assets.clashroyale.com/cards/300/dyc50V2cplKi4H7pq1B3I36pl_sEH5DQrNHboS_dbbM.png",
-            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/dyc50V2cplKi4H7pq1B3I36pl_sEH5DQrNHboS_dbbM.png"
-          },
-          "elixirCost": 4,
-          "evolutionLevel": 1,
-          "rarity": "rare"
-        },
-        {
-          "id": 26000046,
-          "name": "Bandit",
-          "iconUrls": {
-            "medium": "https://api-assets.clashroyale.com/cards/300/QWDdXMKJNpv0go-HYaWQWP6p8uIOHjqn-zX7G0p3DyM.png"
-          },
-          "elixirCost": 3,
-          "rarity": "legendary"
-        },
-        {
-          "id": 26000050,
-          "name": "Royal Ghost",
-          "iconUrls": {
-            "medium": "https://api-assets.clashroyale.com/cards/300/3En2cz0ISQAaMTHY3hj3rTveFN2kJYq-H4VxvdJNvCM.png",
-            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/3En2cz0ISQAaMTHY3hj3rTveFN2kJYq-H4VxvdJNvCM.png"
-          },
-          "elixirCost": 3,
-          "evolutionLevel": 1,
-          "rarity": "legendary"
-        },
-        {
-          "id": 26000083,
-          "name": "Mother Witch",
-          "iconUrls": {
-            "medium": "https://api-assets.clashroyale.com/cards/300/fO-Xah8XZkYKaSK9SCp3wnzwxtvIhun9NVY-zzte1Ng.png"
-          },
-          "elixirCost": 4,
-          "rarity": "legendary"
-        },
-        {
-          "id": 26000095,
-          "name": "Goblin Demolisher",
-          "iconUrls": {
-            "medium": "https://api-assets.clashroyale.com/cards/300/KVVOgdn40xasFLYuQv8Go_U_LCV7wSG9q9eE1H7f3Qk.png"
-          },
-          "elixirCost": 4,
-          "rarity": "rare"
-        },
-        {
-          "id": 26000106,
-          "name": "Ronin",
-          "iconUrls": {
-            "medium": "https://api-assets.clashroyale.com/cards/300/X0dTFs7OGUavreDEzOtYd_YNZ8Zly6qgAE-dd-bNfWU.png"
-          },
-          "elixirCost": 5,
-          "rarity": "legendary"
-        },
-        {
-          "id": 26000108,
-          "name": "Barbarian King",
-          "iconUrls": {
-            "medium": "https://api-assets.clashroyale.com/cards/300/y_9ptoQP31ba01_EDFvXb7k9OotwUAhZRAkMbj2zmHk.png"
-          },
-          "elixirCost": 7,
-          "rarity": "champion"
-        },
-        {
-          "id": 28000015,
-          "name": "Barbarian Barrel",
-          "iconUrls": {
-            "medium": "https://api-assets.clashroyale.com/cards/300/Gb0G1yNy0i5cIGUHin8uoFWxqntNtRPhY_jeMXg7HnA.png",
-            "heroMedium": "https://api-assets.clashroyale.com/cardheroes/300/Gb0G1yNy0i5cIGUHin8uoFWxqntNtRPhY_jeMXg7HnA.png"
-          },
-          "elixirCost": 2,
-          "rarity": "epic"
-        }
-      ],
-      "supportCard": {
-        "id": 159000000,
-        "name": "Tower Princess",
-        "iconUrls": {
-          "medium": "https://api-assets.clashroyale.com/cards/300/Nzo5Gjbh7NG6O3Hyu7ev54Pu5zK7vDMR2fbpGdVsS64.png"
-        },
-        "rarity": "common"
-      },
-      "lastPlayed": "20261230T151027.101Z",
-      "games": 2,
-      "wins": 2,
-      "losses": 0,
-      "draws": 0,
-      "crowns": 3,
-      "winRate": 100.0,
-      "averageCrowns": 1.5,
-      "modes": {
-        "Ladder": {
-          "games": 0,
-          "wins": 0,
-          "losses": 0,
-          "draws": 0,
-          "crowns": 0,
-          "winRate": 0,
-          "averageCrowns": 0
-        },
-        "Path of Legends": {
-          "games": 0,
-          "wins": 0,
-          "losses": 0,
-          "draws": 0,
-          "crowns": 0,
-          "winRate": 0,
-          "averageCrowns": 0
-        },
-        "Challenges": {
-          "games": 2,
-          "wins": 2,
-          "losses": 0,
-          "draws": 0,
-          "crowns": 3,
-          "winRate": 100.0,
-          "averageCrowns": 1.5
         },
         "Other": {
           "games": 0,
@@ -4492,6 +4492,190 @@
     }
   ],
   "matches": [
+    {
+      "battleTime": "20261231T153529.803Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "wins",
+      "crowns": 1,
+      "opponentCrowns": 0
+    },
+    {
+      "battleTime": "20261231T153218.984Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "wins",
+      "crowns": 3,
+      "opponentCrowns": 0
+    },
+    {
+      "battleTime": "20261231T152927.510Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "wins",
+      "crowns": 2,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261231T152614.828Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261231T152304.838Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261231T151937.868Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "wins",
+      "crowns": 2,
+      "opponentCrowns": 0
+    },
+    {
+      "battleTime": "20261231T151627.254Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261231T150912.523Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 3
+    },
+    {
+      "battleTime": "20261231T150616.474Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "wins",
+      "crowns": 1,
+      "opponentCrowns": 0
+    },
+    {
+      "battleTime": "20261231T150218.043Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "wins",
+      "crowns": 1,
+      "opponentCrowns": 0
+    },
+    {
+      "battleTime": "20261231T145907.425Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "losses",
+      "crowns": 1,
+      "opponentCrowns": 2
+    },
+    {
+      "battleTime": "20261231T145357.906Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "wins",
+      "crowns": 1,
+      "opponentCrowns": 0
+    },
+    {
+      "battleTime": "20261231T145047.905Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261231T144737.157Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261231T144054.468Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "wins",
+      "crowns": 1,
+      "opponentCrowns": 0
+    },
+    {
+      "battleTime": "20261231T143743.049Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261231T141406.996Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "wins",
+      "crowns": 2,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261231T132918.278Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "wins",
+      "crowns": 2,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261231T132556.934Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "wins",
+      "crowns": 2,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261231T111543.240Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "wins",
+      "crowns": 2,
+      "opponentCrowns": 0
+    },
+    {
+      "battleTime": "20261231T111118.030Z",
+      "deckId": "26000000-26000012-26000013-26000040-26000055-26000058-26000083-27000010",
+      "mode": "Other",
+      "result": "wins",
+      "crowns": 2,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261231T110604.518Z",
+      "deckId": "26000001-26000016-26000056-26000097-26000102-27000000-27000003-28000015",
+      "mode": "Other",
+      "result": "wins",
+      "crowns": 1,
+      "opponentCrowns": 0
+    },
+    {
+      "battleTime": "20261231T082521.285Z",
+      "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
+      "mode": "Challenges",
+      "result": "wins",
+      "crowns": 1,
+      "opponentCrowns": 0
+    },
     {
       "battleTime": "20261230T151027.101Z",
       "deckId": "26000036-26000046-26000050-26000083-26000095-26000106-26000108-28000015",
