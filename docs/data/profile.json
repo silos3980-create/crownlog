@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-31T22:10:16Z",
+  "fetchedAt": "2027-01-01T10:18:22Z",
   "player": {
     "tag": "#2098L9UP0C",
     "name": "lost in prime?",
@@ -52,7 +52,7 @@
         "level": 15,
         "maxLevel": 16,
         "rarity": "common",
-        "count": 3675,
+        "count": 4225,
         "elixirCost": 3,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/yHGpoEnmUWPGV_hBbhn-Kk-Bs838OjGzWzJJlQpQKQA.png"
@@ -64,7 +64,7 @@
         "level": 13,
         "maxLevel": 16,
         "rarity": "common",
-        "count": 3571,
+        "count": 3563,
         "elixirCost": 3,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/Flsoci-Y6y8ZFVi5uRFTmgkPnCmMyMVrU7YmmuPvSBo.png"
@@ -138,7 +138,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 2,
         "rarity": "common",
-        "count": 8606,
+        "count": 8598,
         "elixirCost": 2,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/X_DQUye_OaS3QN6VC9CPw05Fit7wvSm3XegXIXKP--0.png",
@@ -411,7 +411,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 8068,
+        "count": 8108,
         "elixirCost": 2,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/7dxh2-yCBy1x44GrBaL29vjqnEEeJXHEAlsi5g6D1eY.png",
@@ -883,13 +883,13 @@
       {
         "name": "Elite Barbarians",
         "id": 26000043,
-        "level": 15,
+        "level": 16,
         "starLevel": 2,
         "evolutionLevel": 1,
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 8587,
+        "count": 0,
         "elixirCost": 6,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/C88C5JH_F3lLZj6K-tLcMo5DPjrFmvzIb1R2M6xCfTE.png",
@@ -1128,12 +1128,12 @@
       {
         "name": "Ice Wizard",
         "id": 26000023,
-        "level": 5,
+        "level": 6,
         "evolutionLevel": 2,
         "maxLevel": 8,
         "maxEvolutionLevel": 2,
         "rarity": "legendary",
-        "count": 12,
+        "count": 0,
         "elixirCost": 3,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/W3dkw0HTw9n1jB-zbknY2w3wHuyuLxSRIAV5fUT1SEY.png",
@@ -1146,7 +1146,7 @@
         "level": 13,
         "maxLevel": 16,
         "rarity": "common",
-        "count": 1586,
+        "count": 1636,
         "elixirCost": 5,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/KV48DfwVHKx9XCjzBdk3daT_Eb52Me4VgjVO7WctRc4.png"
@@ -1253,7 +1253,7 @@
         "level": 10,
         "maxLevel": 14,
         "rarity": "rare",
-        "count": 1154,
+        "count": 1179,
         "elixirCost": 1,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/GITl06sa2nGRLPvboyXbGEv5E3I-wAwn1Eqa5esggbc.png"
@@ -1265,7 +1265,7 @@
         "level": 7,
         "maxLevel": 11,
         "rarity": "epic",
-        "count": 193,
+        "count": 207,
         "elixirCost": 2,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/bGP21OOmcpHMJ5ZA79bHVV2D-NzPtDkvBskCNJb7pg0.png"
@@ -1302,7 +1302,7 @@
         "level": 12,
         "maxLevel": 14,
         "rarity": "rare",
-        "count": 2195,
+        "count": 2194,
         "elixirCost": 6,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/BGLo3Grsp81c72EpxLLk-Sofk3VY56zahnUNOv3JcT0.png"
@@ -1343,7 +1343,7 @@
         "starLevel": 1,
         "maxLevel": 14,
         "rarity": "rare",
-        "count": 1024,
+        "count": 1023,
         "elixirCost": 3,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/puhMsZjCIqy21HW3hYxjrk_xt8NIPyFqjRy-BeLKZwo.png"
@@ -1457,7 +1457,7 @@
         "level": 3,
         "maxLevel": 6,
         "rarity": "champion",
-        "count": 1,
+        "count": 2,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/WJd207D0O1sN-l1FTb8P9KhYL2oF5jY26vRUfTUW3FQ.png"
