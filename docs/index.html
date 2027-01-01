@@ -382,9 +382,8 @@ details.arsenal-panel[open] > summary.arsenal-toggle .arsenal-arrow {
   "Ronin": "Ронин",
   "Minion Giant": "Гигантский миньон",
   "Barbarian King": "Король варваров"
-    window.CARD_RU = CARD_RU;
   };
-
+window.CARD_RU = CARD_RU;
   function parseBattleTime(t) {
     if (!t) return 0;
     const m = String(t).match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})/);
@@ -485,7 +484,16 @@ details.arsenal-panel[open] > summary.arsenal-toggle .arsenal-arrow {
       }
     } catch (e) {}
 
-    return [];
+      // 4) напрямую из data/battles.json
+  try {
+    const res = await fetch(`data/battles.json?v=${Date.now()}`, { cache: "no-store" });
+    if (res.ok) {
+      const arr = await res.json();
+      if (Array.isArray(arr) && arr.length) return arr;
+    }
+  } catch (e) {}
+
+  return [];
   }
 
   function render() {
