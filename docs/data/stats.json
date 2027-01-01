@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T10:18:21Z",
+  "updatedAt": "2027-01-01T18:19:38Z",
   "player": {
     "tag": "#2098L9UP0C",
     "name": "lost in prime?",
     "clan": "Актив СНГ |||",
-    "startingTrophies": 14985
+    "startingTrophies": 14000
   },
-  "archivedBattles": 379,
-  "excludedBattles": 27,
+  "archivedBattles": 381,
+  "excludedBattles": 28,
   "summary": {
-    "games": 352,
-    "wins": 184,
+    "games": 353,
+    "wins": 185,
     "losses": 168,
     "draws": 0,
-    "crowns": 311,
-    "winRate": 52.27,
-    "averageCrowns": 0.88
+    "crowns": 314,
+    "winRate": 52.41,
+    "averageCrowns": 0.89
   },
   "modes": {
     "Ladder": {
@@ -47,13 +47,13 @@
       "averageCrowns": 0.94
     },
     "Other": {
-      "games": 23,
-      "wins": 15,
+      "games": 24,
+      "wins": 16,
       "losses": 8,
       "draws": 0,
-      "crowns": 22,
-      "winRate": 65.22,
-      "averageCrowns": 0.96
+      "crowns": 25,
+      "winRate": 66.67,
+      "averageCrowns": 1.04
     }
   },
   "decks": [
@@ -974,14 +974,14 @@
         }
       ],
       "supportCard": null,
-      "lastPlayed": "20261231T111118.030Z",
-      "games": 15,
-      "wins": 11,
+      "lastPlayed": "20270101T121233.366Z",
+      "games": 16,
+      "wins": 12,
       "losses": 4,
       "draws": 0,
-      "crowns": 17,
-      "winRate": 73.33,
-      "averageCrowns": 1.13,
+      "crowns": 20,
+      "winRate": 75.0,
+      "averageCrowns": 1.25,
       "modes": {
         "Ladder": {
           "games": 0,
@@ -1011,13 +1011,13 @@
           "averageCrowns": 0
         },
         "Other": {
-          "games": 15,
-          "wins": 11,
+          "games": 16,
+          "wins": 12,
           "losses": 4,
           "draws": 0,
-          "crowns": 17,
-          "winRate": 73.33,
-          "averageCrowns": 1.13
+          "crowns": 20,
+          "winRate": 75.0,
+          "averageCrowns": 1.25
         }
       }
     },
@@ -4630,6 +4630,14 @@
     }
   ],
   "matches": [
+    {
+      "battleTime": "20270101T121233.366Z",
+      "deckId": "26000000-26000012-26000013-26000040-26000055-26000058-26000083-27000010",
+      "mode": "Other",
+      "result": "wins",
+      "crowns": 3,
+      "opponentCrowns": 0
+    },
     {
       "battleTime": "20270101T072225.718Z",
       "deckId": "26000014-26000036-26000046-26000050-26000083-26000106-26000108-28000015",
